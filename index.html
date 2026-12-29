@@ -1,52 +1,70 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090a0e"><meta name="apple-mobile-web-app-capable" content="yes"><title>AltınRadar · Piyasalar</title>
+<!doctype html><html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef1ff"><meta name="apple-mobile-web-app-capable" content="yes"><title>AltınRadar · Akış</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#090a0e;color:#fafafe;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.25px}
-main{max-width:650px;margin:auto;padding:max(6px,env(safe-area-inset-top)) 12px max(6px,env(safe-area-inset-bottom));display:grid;gap:clamp(6px,1svh,12px)}
-header,footer,.flex,label{display:flex;align-items:center;justify-content:space-between;gap:6px}
-button,input{background:none;color:inherit;font:inherit;letter-spacing:inherit;border:0;padding:0;cursor:pointer}
-header{font-size:25px;font-weight:750;letter-spacing:-1px;height:44px}em{color:#ffcf71;font-style:normal}
-#refresh{background:#202127;border-radius:50%;height:38px;width:38px;font-size:23px}
-section,article{background:#191a20;border-radius:21px;overflow:hidden}
-article{background:radial-gradient(ellipse at 94% 0%,#574328,transparent 72%),linear-gradient(115deg,#211e1a,#302518);border:1px solid #514128;padding:14px 17px;position:relative}
-#bars{position:absolute;width:35%;right:0;top:0;height:100%;pointer-events:none}
-strong{display:block;font-size:clamp(26px,8vw,38px);letter-spacing:-1px;margin:4px 0}
-small,footer,.head{color:#adaeb8;font-size:12px}
-#hero{position:relative;text-align:left;width:100%}
-#hero small{color:#e3cfac}
-#plot{display:none;width:100%;height:42px;margin:6px 0}
-.row{display:grid;grid-template-columns:32% 23.5% 23.5% 21%;align-items:center;width:100%;text-align:right;padding:0 11px;height:clamp(32px,calc((100svh - 331px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/11),53px);font-size:clamp(12px,3.45vw,16px);white-space:nowrap}
-.row>:first-child{text-align:left;display:flex;align-items:center;gap:6px}
-.row+.row{border-top:1px solid #2a2b31}
-.row[aria-pressed=true]{background:#ffffff0b;box-shadow:inset 3px 0 #f6ca79}
-.row.head{height:30px;font-size:11px}
-i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffe6a3,#c6882c);color:#37230d;font:bold 12px Arial;box-shadow:inset 0 0 0 1px #ffffff30}
-.fx{background:#28403c;color:#89e6c2}.btc{background:#f7921a;color:white;font-size:17px}.silver{background:#c3cbd8;color:#323742}
-.row span:last-child{justify-self:end;border-radius:7px;padding:4px;font-size:.92em;font-weight:600}
-.up{color:#54e3a1;background:#12372c}.down{color:#ff777f;background:#402128}
-#convert{padding:10px 14px}input{width:96px;padding:8px;background:#303139;border-radius:10px;font-size:16px;cursor:text}
-output{font-size:18px;font-weight:650}
-footer{padding:0 4px;font-size:11px}footer button{color:#e9c57e}
-dialog{background:#22232a;color:white;border:none;border-radius:22px;max-width:min(92vw,410px);line-height:1.5}dialog::backdrop{background:#000a}dialog button{background:#ffcf71;color:#18130c;padding:10px;width:100%;border-radius:14px}
-@media(max-height:750px){article{padding:9px 14px}strong{font-size:25px;margin:2px 0}header{height:37px}#convert{padding:6px 10px}.row{height:clamp(29px,calc((100svh - 270px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/11),45px)}}
-@media(max-width:374px){main{padding-inline:6px}.row{padding-inline:6px}.row>:first-child{gap:3px}i{width:19px;height:19px;font-size:10px}footer{font-size:10px}output{font-size:15px}}
+:root{--ink:#141931;--muted:#656b84;--blue:#4e4be6;--glass:#ffffffed;--line:#e9eaf3;--tv:clamp(152px,21svh,203px);--gap:9px;--base:242px}
+body{margin:0;background:radial-gradient(ellipse at 90% 4%,#d6e4ff,transparent 45%),radial-gradient(ellipse at 5% 35%,#ede5ff,transparent 50%),#f3f5fb;color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.25px;font-variant-numeric:tabular-nums}
+main{max-width:710px;margin:auto;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 7px);display:grid;gap:var(--gap)}
+button,input{border:0;font:inherit;color:inherit;background:none;letter-spacing:inherit;cursor:pointer;padding:0}
+button:active{opacity:.65}
+header,nav,footer,aside,.tools,.title,.flex{display:flex;align-items:center;justify-content:space-between}
+header{height:46px;padding:0 3px}
+.title{font-size:24px;letter-spacing:-1.15px;font-weight:750;gap:8px}
+.title span{color:var(--blue)}
+.tools{gap:7px}
+.tools button{width:37px;height:37px;display:grid;place-items:center;background:#ffffffc4;border-radius:50%;box-shadow:0 2px 9px #2126610b,inset 0 0 0 1px white}
+.tools svg{width:20px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+article,section,aside{border-radius:23px;background:var(--glass);box-shadow:0 4px 20px #25286008,0 1px 2px #25286008;overflow:hidden}
+article{height:var(--tv);position:relative;background:linear-gradient(120deg,#fff,#ffffffd9)}
+#chart,#chart>div{height:100%;width:100%}
+#chart{position:absolute;inset:0;z-index:1}
+#backup{padding:16px 20px;position:absolute;inset:0}
+#backup strong{display:block;font-size:26px;margin:6px 0}
+#plot{width:100%;height:45px}
+small,footer,.head{font-size:11.5px;color:var(--muted)}
+nav{background:#27245110;height:34px;border-radius:13px;padding:3px}
+nav button{height:100%;flex:1;border-radius:10px;color:#575b77;font-size:13px;font-weight:550}
+nav button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1d20351a;color:var(--ink)}
+.row{display:grid;align-items:center;text-align:right;width:100%;grid-template-columns:33% 23% 23% 21%;height:clamp(31px,calc((100svh - var(--tv) - var(--base) - env(safe-area-inset-top) - env(safe-area-inset-bottom))/11),55px);padding:0 12px;font-size:clamp(12px,3.5vw,16px);white-space:nowrap;font-weight:500}
+.row>:first-child{display:flex;align-items:center;gap:7px;font-weight:600;text-align:left}
+.row.head{height:27px;font-size:11.5px}
+.row.head span:first-child{font-weight:500}
+.row+.row{border-top:1px solid var(--line)}
+.row[aria-pressed=true]{background:#eeefff;color:#3834bb}
+.row[hidden]{display:none}
+.row i{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 20%,#ffef9f,#ffbd3b 57%,#d38a0e);font:700 12px Arial;color:#805007;box-shadow:inset 0 0 0 1px #b56e1633,inset 0 0 0 3px #ffffff50}
+.row i.btc{background:#ff941b;color:white;font-size:18px;box-shadow:none;transform:rotate(12deg)}
+.row i.silver{background:linear-gradient(135deg,#eff4ff,#bac9de);color:#465775;box-shadow:inset 0 0 0 1px #a9b6ca}
+.row i.fx{box-shadow:inset 0 0 0 1px #0001;overflow:hidden;background:#fff}
+.row i svg{width:100%;height:100%}
+.row span:last-child{justify-self:end;min-width:53px;padding:4px 5px;font-size:.9em;border-radius:8px;font-weight:600}
+.up{background:#e0f8f0;color:#007456}.down{background:#ffe9ed;color:#c22349}
+.late i{position:relative}.late i:after{content:"";position:absolute;right:0;top:1px;width:6px;height:6px;background:#f09216;border-radius:50%;border:1px solid white}
+aside{padding:8px 14px;height:58px;gap:8px}
+aside label{display:flex;align-items:center;gap:6px;color:var(--muted)}
+input{width:clamp(72px,23vw,132px);font-size:16px;color:var(--ink);padding:9px 10px;background:#f0f1f9;border-radius:12px}
+output{font-size:18px;font-weight:650;letter-spacing:-.55px}
+footer{padding:0 4px;height:14px;font-size:11px}
+footer a{color:var(--blue);text-decoration:none;font-weight:600}
+#crypto.on{color:#007456}
+dialog{background:white;color:var(--ink);border:none;border-radius:26px;padding:22px;width:min(92vw,400px);line-height:1.45}
+dialog::backdrop{background:#10143360;backdrop-filter:blur(8px)}
+dialog button{background:var(--blue);color:white;border-radius:16px;padding:12px;width:100%}
+@media(max-height:785px){:root{--gap:6px;--base:209px;--tv:142px}header{height:38px}aside{height:48px}.row.head{height:24px}nav{height:31px}.row{min-height:28px;height:clamp(28px,calc((100svh - var(--tv) - var(--base) - env(safe-area-inset-top) - env(safe-area-inset-bottom))/11),44px)}.row i{width:22px;height:22px}}
+@media(max-height:660px){:root{--tv:128px;--base:198px;--gap:4px}.row{min-height:26px;height:calc((100svh - 326px)/11)}}
+@media(max-width:374px){main{padding-inline:5px}.row{padding-inline:7px}.row>:first-child{gap:3px}.row i{width:19px;height:19px;font-size:10px}.row span:last-child{min-width:0}output{font-size:15px}footer{font-size:10px}}
+@media(min-width:940px){main{max-width:1100px;grid-template-columns:42% 1fr;grid-template-rows:auto auto 1fr auto auto;gap:16px;padding-top:6vh}header,footer{grid-column:1/-1}section{grid-column:2;grid-row:3/5}article{grid-column:1;grid-row:2/4;height:auto}nav{grid-column:2}aside{grid-row:4;grid-column:1}.row{height:clamp(38px,6vh,60px)}}
 </style></head>
 <body><main>
-<header><div>Altın<em>Radar</em></div><button aria-label="Fiyatları yenile" id="refresh">↻</button></header>
-<article>
-<svg id="bars" viewBox="0 0 150 116" aria-hidden="true"><defs>
-<linearGradient id="gold" x2="1" y2=".45"><stop stop-color="#d19031"/><stop offset=".38" stop-color="#fff1b4"/><stop offset="1" stop-color="#edb148"/></linearGradient>
-<g id="bar" stroke="#ffe4a4" stroke-width=".6" stroke-linejoin="round"><path d="M0 37 54 9 92 21 38 51Z" fill="url(#gold)"/><path d="M0 37 -4 51 38 68 38 51Z" fill="#c98a29"/><path d="M38 51 92 21 96 36 38 68Z" fill="#945714"/><path d="M28 32 54 19M34 35 60 22" stroke="#a26c2a" stroke-width="2"/></g></defs>
-<use href="#bar" x="11" y="29"/><use href="#bar" x="50" y="43"/><use href="#bar" x="31" y="6"/></svg>
-<button id="hero" aria-label="Fiyat geçmişini aç veya kapat"><em id="name"></em><strong id="price">—</strong><small id="detail"></small></button>
-<svg id="plot" viewBox="0 0 300 50" preserveAspectRatio="none"><polyline id="line" stroke="#ffd078" stroke-width="2" fill="none"/></svg>
-<small id="historyText"></small></article>
+<header><div class="title"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="logo" x2="1" y2="1"><stop stop-color="#8885ff"/><stop offset="1" stop-color="#3931cb"/></linearGradient></defs><rect width="36" height="36" rx="12" fill="url(#logo)"/><path d="M7 24 15 10Q17 7 19 10L28 25H18L15 20" fill="none" stroke="white" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="27" cy="10" r="3.2" fill="#ffe39c"/></svg><div>Altın<span>Radar</span></div></div>
+<div class="tools"><button id="refresh" aria-label="Tabloyu yenile"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 5M20 4v7h-7"/></svg></button><button aria-label="Veri kaynakları" onclick="$('info').showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.3"/></svg></button></div></header>
+<article><div id="backup"><b id="name"></b><strong id="price"></strong><small id="detail"></small><svg id="plot" viewBox="0 0 300 50" preserveAspectRatio="none"><polyline id="line" stroke="#544cef" stroke-width="2" fill="none"/></svg></div><div id="chart"></div></article>
+<nav aria-label="Piyasa filtresi"><button>Tümü</button><button>Metaller</button><button>Döviz</button><button>Kripto</button></nav>
 <section><div class="row head"><span>Varlık</span><span>Alış</span><span>Satış</span><span>Değişim</span></div><div id="rows"></div></section>
-<section id="convert" class="flex"><label><input id="qty" inputmode="decimal" aria-label="Miktar" value="1"><span id="unit"></span></label><div style="text-align:right"><small id="label"></small><br><output id="total"></output></div></section>
-<footer><span id="market"></span><span id="crypto"></span><button onclick="document.querySelector('dialog').showModal()">Bilgi ⓘ</button></footer>
-</main>
-<dialog><b>Fiyat bilgileri</b><p id="times"></p><p>Truncgil Finans · Altın, gümüş ve döviz 30 saniyede bir kontrol edilir. Ons dolar, diğer fiyatlar TL cinsindendir. Sarı isimler gecikmiş veriyi belirtir. Ons için ayrı kaynak zamanı geçerlidir.</p><p>Binance BTC/TRY · En iyi alış ve satış, 24 saatlik değişim. Sayfa açıkken 5 saniyede bir sorgulanır.</p><p>Bir satıra dokunarak hesaplamayı değiştir. Üst karta dokunarak bu tarayıcıda biriken son 120 fiyat kaydını gör. Saatler Türkiye saatidir.</p><form method="dialog"><button>Tamam</button></form></dialog>
+<aside><label><input id="qty" inputmode="decimal" aria-label="Miktar" value="1"><span id="unit"></span></label><div style="text-align:right"><small id="label"></small><br><output id="total"></output></div></aside>
+<footer><a id="link" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a><span id="market"></span><span id="crypto"></span></footer>
+</main><dialog id="info"><b>Fiyatlar nereden geliyor?</b><p id="times"></p><p id="spread"></p><p>Üst grafik TradingView referans fiyatını gösterir. Tabloda Truncgil alış ve satışları yer alır. Farklı piyasalarda fiyatlar değişebilir. Ons dolar, diğer satırlar TL cinsindendir.</p><p>Bitcoin/TL için Binance emir defteri akışı ve 24 saatlik değişim kullanılır. Akış kesilirse 5 saniyelik sorguya dönülür. Diğer satırlar 30 saniyede bir kontrol edilir. Turuncu nokta gecikmeyi belirtir.</p><p>TradingView simgesi olmayan ürünlerin grafiği bu cihazdaki satış kayıtlarıyla oluşur. Saatler Türkiye saatidir.</p><form method="dialog"><button>Tamam</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
 const list=[
@@ -65,39 +83,75 @@ function calc(){
  $('label').textContent=n+' · alış değeri'
  $('total').textContent=/^\d*\.?\d+$/.test(v)?fmt(+v*quotes[id]?.a)+(selected===4?' $':' ₺'):'—'
 }
-function select(i){selected=i;$('qty').value=get('qty'+i,'1');render()}
+const symbols=['FX_IDC:XAUTRYG','BINANCE:BTCTRY','FX_IDC:USDTRY','FX_IDC:EURTRY','OANDA:XAUUSD',null,null,null,null,null,'FX_IDC:GBPTRY']
+const group=[1,3,2,2,1,1,1,1,1,1,2]
+let lastTick=0,ws,attempt=0,retry,token=0,chartReady=false
+const icon=i=>'<svg viewBox="0 0 30 30">'+({
+2:'<path stroke="#d43e4f" stroke-width="3" d="M0 2H30M0 8H30M0 14H30M0 20H30M0 26H30"/><path fill="#294078" d="M0 0H16V16H0Z"/><path stroke="white" stroke-width="1.7" stroke-dasharray="1 3" d="M3 6H15M1 10H15M1 14H15"/>',
+3:'<circle cx="15" cy="15" r="15" fill="#2446af"/><circle cx="15" cy="15" r="9" stroke="#ffda35" stroke-width="2.5" stroke-dasharray="2.35 2.36" fill="none"/>',
+10:'<path fill="#23437e" d="M0 0H30V30H0Z"/><path stroke="white" stroke-width="6" d="M0 4L30 26M0 26L30 4"/><path stroke="#d6334b" stroke-width="2" d="M0 4L30 26M0 26L30 4"/><path stroke="white" stroke-width="9" d="M0 15H30M15 0V30"/><path stroke="#d6334b" stroke-width="5" d="M0 15H30M15 0V30"/>'
+})[i]+'</svg>'
+function mount(){
+ const symbol=symbols[selected],slot=$('chart'),key=++token
+ chartReady=false;slot.replaceChildren();$('backup').hidden=false
+ $('link').hidden=!symbol
+ if(!symbol)return
+ $('link').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(symbol)
+ const box=document.createElement('div'),script=document.createElement('script')
+ box.className='tradingview-widget-container';box.style.transition='opacity .25s'
+ box.innerHTML='<div class="tradingview-widget-container__widget"></div>'
+ slot.append(box)
+ script.async=true
+ script.src='https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js'
+ script.textContent=JSON.stringify({symbol,width:'100%',height:slot.clientHeight,autosize:false,locale:'tr',dateRange:'1D',colorTheme:'light',isTransparent:false})
+ script.onerror=()=>{if(key===token){slot.replaceChildren();render()}}
+ const observer=new MutationObserver(()=>{
+ const frame=box.querySelector('iframe')
+ if(!frame)return
+ observer.disconnect();document.getElementById('backup').hidden=true;frame.title=list[selected][1]+' TradingView'
+ frame.addEventListener('load',()=>{if(key===token){box.style.opacity='1';chartReady=true;$('backup').hidden=true}})
+ })
+ observer.observe(box,{subtree:true,childList:true})
+ box.append(script)
+ setTimeout(()=>{observer.disconnect();if(key===token&&!chartReady&&!box.querySelector('iframe')){slot.replaceChildren();render()}},35000)
+}
+new ResizeObserver(()=>{const f=$('chart').querySelector('iframe');if(f)f.style.height=$('chart').clientHeight+'px'}).observe($('chart'))
+function select(i){selected=i;$('qty').value=get('qty'+i,'1');mount();render()}
+function filter(g){
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===g))
+ Array.from($('rows').children).forEach((r,i)=>r.hidden=!!g&&group[i]!==g)
+ if(g&&group[selected]!==g)select(group.indexOf(g))
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>filter(i))
 list.forEach(([id,n,s],i)=>{
  const row=document.createElement('button')
  row.className='row'
- row.innerHTML='<span><i aria-hidden="true" class="'+(i===1?'btc':i===5?'silver':[2,3,10].includes(i)?'fx':'')+'">'+s+'</i>'+n+'</span><span></span><span></span><span></span>'
+ row.innerHTML='<span><i aria-hidden="true" class="'+(i===1?'btc':i===5?'silver':[2,3,10].includes(i)?'fx':'')+'">'+([2,3,10].includes(i)?icon(i):s)+'</i>'+n+'</span><span></span><span></span><span></span>'
  row.onclick=()=>select(i);$('rows').append(row)
 })
 function render(){
  list.forEach(([id],i)=>{
  const r=$('rows').children[i],q=quotes[id],c=r.children,d=q?.d
  r.setAttribute('aria-pressed',i===selected)
- r.children[0].style.color=q&&Date.now()-q.t>(i===1?30000:300000)?'#ffd27e':''
+ r.classList.toggle('late',!!q&&Date.now()-q.t>(i===1?30000:300000))
  c[1].textContent=fmt(q?.a,digits(i));c[2].textContent=fmt(q?.b,digits(i))
  c[3].textContent=Number.isFinite(d)?(d>0?'+':'')+fmt(d)+'%':'—'
  c[3].className=d>0?'up':d<0?'down':''
  })
  const [key,n]=list[selected],q=quotes[key],h=historyData[key]||[],unit=selected===4?' $':' ₺'
  $('name').textContent=n+' · Satış'
- $('price').textContent=q?fmt(q.b,selected===1?0:digits(selected))+unit:'—'
- $('detail').textContent=q?'Makas '+fmt(q.b-q.a,digits(selected))+unit+'  ·  '+(expanded?'Kapat':'Grafik ⌄'):'Fiyat bekleniyor'
- $('bars').style.display=expanded?'none':''
- $('plot').style.display=expanded&&h.length>1?'block':'none'
- $('historyText').textContent=expanded?h.length>1?clock(h[0][0])+' – '+clock(h.at(-1)[0])+' · Satış geçmişi':'Grafik için ikinci kayıt bekleniyor.':''
- if(expanded&&h.length>1){const a=h.map(x=>x[1]),l=Math.min(...a),diff=Math.max(...a)-l
+ $('price').textContent=q?fmt(q.b,digits(selected))+unit:'—'
+ $('detail').textContent=q?'Makas '+fmt(q.b-q.a,digits(selected))+unit+' · '+clock(q.t)+(h.length<2?' · İlk kayıt':' · Cihaz geçmişi'):'Fiyatlar alınıyor…'
+ $('spread').textContent=n+' · '+$('detail').textContent
+ $('plot').style.display=h.length>1?'block':'none'
+ if(h.length>1){const a=h.map(x=>x[1]),l=Math.min(...a),diff=Math.max(...a)-l
  $('line').setAttribute('points',a.map((v,i)=>[300*i/(a.length-1),diff?47-44*(v-l)/diff:25].join(',')).join(' '))}
- ;[0,1].forEach(i=>{
- const t=quotes[list[i?1:selected===1?0:selected][0]]?.t,el=$(i?'crypto':'market'),late=Date.now()-t>(i?30000:300000)
- const info=state[i]||(late?'Gecikmeli':'')
- el.textContent=(i?'BTC ':'Piyasa ')+(info?info+' ':'')+(t?clock(t):pending[i]?'…':'—')
- el.style.color=info?'#f2c675':'#adb8c6'
- })
- $('times').textContent='Piyasa '+clock(quotes['gram-altin']?.t,true)+' · Ons '+clock(quotes.ons?.t,true)+' · BTC '+clock(quotes.BTC?.t,true)
- $('refresh').textContent=pending.some(Boolean)?'…':'↻'
+ const live=Date.now()-lastTick<12000
+ $('crypto').classList.toggle('on',live)
+ $('crypto').textContent='BTC '+(live?'● ':state[1]?'! ':'')+clock(quotes.BTC?.t)
+ $('market').textContent=(state[0]?state[0]+' ':'Tablo ')+clock(quotes[selected===1?'gram-altin':key]?.t)
+ $('times').textContent='Gram '+clock(quotes['gram-altin']?.t,true)+' · Ons '+clock(quotes.ons?.t,true)+' · BTC '+clock(quotes.BTC?.t,true)
+ $('refresh').style.opacity=pending.some(Boolean)?'.55':'1'
  calc()
 }
 async function request(url){
@@ -124,6 +178,7 @@ async function load(i){
  if(!i)t=time(use?v4:j)
  if(!Number.isFinite(t))continue
  const a=i?+j.bidPrice:use?fresh.Buying:parseTR(j[id]?.Buying),b=i?+j.askPrice:use?fresh.Selling:parseTR(j[id]?.Selling),d=i?+j.priceChangePercent:use?fresh.Change:parseTR(j[id]?.Change)
+ if(i&&quotes.BTC?.t>t){quotes.BTC.d=d;count++;continue}
  if(!(a>0&&b>=a&&Number.isFinite(b))||quotes[id]?.t>t){if(!i&&quotes[id]?.t<=t)delete quotes[id];continue}
  quotes[id]={a,b,d:Number.isFinite(d)?d:null,t};count++
  const h=historyData[id]??=[]
@@ -134,11 +189,36 @@ async function load(i){
  save('prices',quotes);save('points',historyData)
  }catch{state[i]='Kesildi'}finally{pending[i]=false;render()}
 }
-$('hero').onclick=()=>{expanded=!expanded;render()}
 $('qty').oninput=()=>{save('qty'+selected,$('qty').value);calc()}
 function refresh(){load(0);load(1)}
 $('refresh').onclick=refresh
 document.addEventListener('visibilitychange',refresh)
 window.addEventListener('online',refresh)
-select(0);refresh();setInterval(()=>load(0),30000);setInterval(()=>load(1),5000)
+function stream(){
+ clearTimeout(retry)
+ if(document.hidden||ws&&ws.readyState<2)return
+ const base=attempt++%2?'wss://data-stream.binance.vision':'wss://stream.binance.com:443'
+ const socket=ws=new WebSocket(base+'/ws/btctry@bookTicker')
+ let last=0
+ socket.onmessage=e=>{
+ if(socket!==ws)return
+ const m=JSON.parse(e.data),a=+m.b,b=+m.a,t=Date.now()
+ if(m.s!=='BTCTRY'||!(a>0&&b>=a&&Number.isFinite(b))||m.u<=last)return
+ last=m.u;lastTick=t;attempt=0
+ quotes.BTC={a,b,t,d:quotes.BTC?.d??null}
+ const r=$('rows').children[1]
+ r.children[1].textContent=fmt(a,0);r.children[2].textContent=fmt(b,0)
+ if(selected===1)calc()
+ if(!historyData.BTC?.length||t-historyData.BTC.at(-1)?.[0]>=1000){
+ const h=historyData.BTC??=[];h.push([t,b]);if(h.length>120)h.shift()
+ }
+ }
+ socket.onclose=()=>{if(socket===ws&&!document.hidden)retry=setTimeout(stream,Math.min(60000,2000*2**Math.min(5,attempt)))}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){ws?.close();lastTick=0;save('prices',quotes)}else stream()})
+select(0);filter(0);refresh();stream()
+setInterval(()=>load(0),30000)
+setInterval(()=>{if(Date.now()-lastTick>12000)load(1)},5000)
+setInterval(()=>{if(Date.now()-lastTick<=12000)load(1)},30000)
+setInterval(()=>{if(!document.hidden&&lastTick)render()},1000)
 </script></body></html>
