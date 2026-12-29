@@ -1,1 +1,135 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AltınRadar</title><style>*{box-sizing:border-box}body{margin:0;background:#10141b;color:#eef1f6;font:15px system-ui}main{max-width:950px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center}h1{color:#e9c46a;font-size:25px}small,p{color:#a5afbd}button,input,select{background:#222b38;color:white;border:1px solid #394557;padding:12px;border-radius:9px;font:inherit}button{cursor:pointer}section{background:#19212c;border:1px solid #293442;border-radius:15px;padding:18px;margin:15px 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:13px 3px;border-bottom:1px solid #303a47}td:first-child,th:first-child{text-align:left}.up{color:#4bd6a0}.down{color:#ff7777}#status{font-size:13px}canvas{width:100%;height:160px}input{max-width:130px}</style><main><header><h1>ALTIN<span style="color:white">RADAR</span></h1><button onclick="load()">Yenile</button></header><p id="status">Bağlantı kuruluyor…</p><section><h2>Piyasa ekranı</h2><table><thead><tr><th>Varlık</th><th>Alış</th><th>Satış</th><th>Değişim</th></tr></thead><tbody id="rows"></tbody></table><p>Kaynak: Truncgil Finans • Sağlayıcının güncelleme sıklığı geçerlidir.</p></section><section><h2>Gram altın takibi</h2><canvas id="chart" width="700" height="160"></canvas><small>Bu cihazda kaydedilen fiyat geçmişi</small></section><section><h2>Portföy hesaplayıcı</h2><input id="amount" type="number" min="0" step="any" value="1" oninput="calc()"> gram <h2 id="total">—</h2></section></main><script>const names={'gram-altin':'Gram altın','ons':'Ons altın','ceyrek-altin':'Çeyrek altın','yarim-altin':'Yarım altın','tam-altin':'Tam altın','cumhuriyet-altini':'Cumhuriyet altını','USD':'Dolar','EUR':'Euro','GBP':'Sterlin','gumus':'Gümüş'};let data={},busy=false;const fmt=n=>Number.isFinite(n)?n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';function num(v){return typeof v==='number'?v:typeof v==='string'?Number(v.replace(/\./g,'').replace(',','.').replace(/[^0-9.-]/g,'')):NaN}function calc(){document.querySelector('#total').textContent=fmt(Number(document.querySelector('#amount').value)*num(data['gram-altin']?.['Alış']))+' TL'}function render(){const body=document.querySelector('#rows');body.replaceChildren();for(const [k,label] of Object.entries(names)){const q=data[k]||{},tr=document.createElement('tr');for(const v of [label,fmt(num(q['Alış'])),fmt(num(q['Satış'])),q['Değişim']||'—']){const td=document.createElement('td');td.textContent=v;tr.append(td)}body.append(tr)}calc()}function graph(){let a=JSON.parse(localStorage.getItem('arHistory')||'[]');const c=document.querySelector('#chart'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);if(a.length<2)return;const lo=Math.min(...a),hi=Math.max(...a);x.strokeStyle='#e9c46a';x.lineWidth=3;x.beginPath();a.forEach((v,i)=>{const px=i/(a.length-1)*c.width,py=145-(v-lo)/(hi-lo||1)*130;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}async function load(){if(busy)return;busy=true;try{const r=await fetch('https://finans.truncgil.com/v3/today.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();const aliases={'gram-altin':'GRA','ons':'ONS','ceyrek-altin':'CEY','yarim-altin':'YAR','tam-altin':'TAM','cumhuriyet-altini':'CUM','gumus':'GUM'};let next={};for(const k of Object.keys(names)){const q=j[k]||j[aliases[k]||k];if(q)next[k]={'Alış':q['Alış']??q.Buying,'Satış':q['Satış']??q.Selling,'Değişim':q['Değişim']??q.Change}}if(!Number.isFinite(num(next['gram-altin']?.['Alış'])))throw Error('Gram altın verisi eksik');data=next;const stamp=j.Update_Date||j['Update Date']||'Belirtilmedi';localStorage.setItem('arData',JSON.stringify({data,stamp}));document.querySelector('#status').textContent='Veri alındı • Kaynak zamanı: '+stamp;let a=JSON.parse(localStorage.getItem('arHistory')||'[]'),v=num(data['gram-altin']['Alış']);if(a.at(-1)!==v){a.push(v);localStorage.setItem('arHistory',JSON.stringify(a.slice(-300)))}render();graph()}catch(e){document.querySelector('#status').textContent='Bağlantı hatası • '+e.message+' • '+(Object.keys(data).length?'Son kayıt gösteriliyor':'Veri yok')}finally{busy=false}}try{const old=JSON.parse(localStorage.getItem('arData')||'null');if(old)data=old.data}catch{}render();graph();load();setInterval(()=>{if(!document.hidden)load()},60000);</script></html>
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090a0e"><meta name="apple-mobile-web-app-capable" content="yes"><title>AltınRadar · Piyasalar</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#090a0e;color:#fafafe;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.25px}
+main{max-width:650px;margin:auto;padding:max(6px,env(safe-area-inset-top)) 12px max(6px,env(safe-area-inset-bottom));display:grid;gap:clamp(6px,1svh,12px)}
+header,footer,.flex,label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+button,input{background:none;color:inherit;font:inherit;letter-spacing:inherit;border:0;padding:0;cursor:pointer}
+header{font-size:25px;font-weight:750;letter-spacing:-1px;height:44px}em{color:#ffcf71;font-style:normal}
+#refresh{background:#202127;border-radius:50%;height:38px;width:38px;font-size:23px}
+section,article{background:#191a20;border-radius:21px;overflow:hidden}
+article{background:radial-gradient(ellipse at 94% 0%,#574328,transparent 72%),linear-gradient(115deg,#211e1a,#302518);border:1px solid #514128;padding:14px 17px;position:relative}
+#bars{position:absolute;width:35%;right:0;top:0;height:100%;pointer-events:none}
+strong{display:block;font-size:clamp(26px,8vw,38px);letter-spacing:-1px;margin:4px 0}
+small,footer,.head{color:#adaeb8;font-size:12px}
+#hero{position:relative;text-align:left;width:100%}
+#hero small{color:#e3cfac}
+#plot{display:none;width:100%;height:42px;margin:6px 0}
+.row{display:grid;grid-template-columns:32% 23.5% 23.5% 21%;align-items:center;width:100%;text-align:right;padding:0 11px;height:clamp(32px,calc((100svh - 331px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/11),53px);font-size:clamp(12px,3.45vw,16px);white-space:nowrap}
+.row>:first-child{text-align:left;display:flex;align-items:center;gap:6px}
+.row+.row{border-top:1px solid #2a2b31}
+.row[aria-pressed=true]{background:#ffffff0b;box-shadow:inset 3px 0 #f6ca79}
+.row.head{height:30px;font-size:11px}
+i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffe6a3,#c6882c);color:#37230d;font:bold 12px Arial;box-shadow:inset 0 0 0 1px #ffffff30}
+.fx{background:#28403c;color:#89e6c2}.btc{background:#f7921a;color:white;font-size:17px}.silver{background:#c3cbd8;color:#323742}
+.row span:last-child{justify-self:end;border-radius:7px;padding:4px;font-size:.92em;font-weight:600}
+.up{color:#54e3a1;background:#12372c}.down{color:#ff777f;background:#402128}
+#convert{padding:10px 14px}input{width:96px;padding:8px;background:#303139;border-radius:10px;font-size:16px;cursor:text}
+output{font-size:18px;font-weight:650}
+footer{padding:0 4px;font-size:11px}footer button{color:#e9c57e}
+dialog{background:#22232a;color:white;border:none;border-radius:22px;max-width:min(92vw,410px);line-height:1.5}dialog::backdrop{background:#000a}dialog button{background:#ffcf71;color:#18130c;padding:10px;width:100%;border-radius:14px}
+@media(max-height:750px){article{padding:9px 14px}strong{font-size:25px;margin:2px 0}header{height:37px}#convert{padding:6px 10px}.row{height:clamp(29px,calc((100svh - 270px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/11),45px)}}
+@media(max-width:374px){main{padding-inline:6px}.row{padding-inline:6px}.row>:first-child{gap:3px}i{width:19px;height:19px;font-size:10px}footer{font-size:10px}output{font-size:15px}}
+</style></head>
+<body><main>
+<header><div>Altın<em>Radar</em></div><button aria-label="Fiyatları yenile" id="refresh">↻</button></header>
+<article>
+<svg id="bars" viewBox="0 0 150 116" aria-hidden="true"><defs>
+<linearGradient id="gold" x2="1" y2=".45"><stop stop-color="#d19031"/><stop offset=".38" stop-color="#fff1b4"/><stop offset="1" stop-color="#edb148"/></linearGradient>
+<g id="bar" stroke="#ffe4a4" stroke-width=".6" stroke-linejoin="round"><path d="M0 37 54 9 92 21 38 51Z" fill="url(#gold)"/><path d="M0 37 -4 51 38 68 38 51Z" fill="#c98a29"/><path d="M38 51 92 21 96 36 38 68Z" fill="#945714"/><path d="M28 32 54 19M34 35 60 22" stroke="#a26c2a" stroke-width="2"/></g></defs>
+<use href="#bar" x="11" y="29"/><use href="#bar" x="50" y="43"/><use href="#bar" x="31" y="6"/></svg>
+<button id="hero" aria-label="Fiyat geçmişini aç veya kapat"><em id="name"></em><strong id="price">—</strong><small id="detail"></small></button>
+<svg id="plot" viewBox="0 0 300 50" preserveAspectRatio="none"><polyline id="line" stroke="#ffd078" stroke-width="2" fill="none"/></svg>
+<small id="historyText"></small></article>
+<section><div class="row head"><span>Varlık</span><span>Alış</span><span>Satış</span><span>Değişim</span></div><div id="rows"></div></section>
+<section id="convert" class="flex"><label><input id="qty" inputmode="decimal" aria-label="Miktar" value="1"><span id="unit"></span></label><div style="text-align:right"><small id="label"></small><br><output id="total"></output></div></section>
+<footer><span id="market"></span><span id="crypto"></span><button onclick="document.querySelector('dialog').showModal()">Bilgi ⓘ</button></footer>
+</main>
+<dialog><b>Fiyat bilgileri</b><p id="times"></p><p>Truncgil Finans · Altın, gümüş ve döviz 30 saniyede bir kontrol edilir. Ons dolar, diğer fiyatlar TL cinsindendir. Fiyatlar gecikebilir.</p><p>Binance BTC/TRY · En iyi alış ve satış, 24 saatlik değişim. Sayfa açıkken 5 saniyede bir sorgulanır.</p><p>Bir satıra dokunarak hesaplamayı değiştir. Üst karta dokunarak bu tarayıcıda biriken son 120 fiyat kaydını gör. Saatler Türkiye saatidir.</p><form method="dialog"><button>Tamam</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const list=[
+['gram-altin','Gram altın','Au','gram'],['BTC','Bitcoin','₿','BTC'],['USD','Dolar','$'],['EUR','Euro','€'],['ons','Ons ($)','oz','ons'],['gumus','Gümüş','Ag','gram'],['ceyrek-altin','Çeyrek','¼'],['yarim-altin','Yarım','½'],['tam-altin','Tam altın','1'],['cumhuriyet-altini','Cumhuriyet','C'],['GBP','Sterlin','£']]
+function get(k,d){try{return JSON.parse(localStorage.getItem('radar3'+k))??d}catch{return d}}
+function save(k,v){try{localStorage.setItem('radar3'+k,JSON.stringify(v))}catch{}}
+let selected=0,expanded=false
+const quotes=get('prices',{}),historyData=get('points',{}),pending=[false,false],state=['Kayıt','Kayıt']
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'
+const digits=i=>[2,3,10].includes(i)?4:i===1?0:2
+const parseTR=v=>typeof v==='number'?v:Number(String(v).replace(/[$%.]/g,'').replace(',','.'))
+const clock=(t,full=false)=>t?new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',...(full?{dateStyle:'short'}:{}),timeStyle:'medium'}):'—'
+function calc(){
+ const [id,n,s,u]=list[selected],v=$('qty').value.trim().replace(',','.')
+ $('unit').textContent=u||([2,3,10].includes(selected)?id:'adet')
+ $('label').textContent=n+' · alış değeri'
+ $('total').textContent=/^\d*\.?\d+$/.test(v)?fmt(+v*quotes[id]?.a)+(selected===4?' $':' ₺'):'—'
+}
+function select(i){selected=i;$('qty').value=get('qty'+i,'1');render()}
+list.forEach(([id,n,s],i)=>{
+ const row=document.createElement('button')
+ row.className='row'
+ row.innerHTML='<span><i aria-hidden="true" class="'+(i===1?'btc':i===5?'silver':[2,3,10].includes(i)?'fx':'')+'">'+s+'</i>'+n+'</span><span></span><span></span><span></span>'
+ row.onclick=()=>select(i);$('rows').append(row)
+})
+function render(){
+ list.forEach(([id],i)=>{
+ const r=$('rows').children[i],q=quotes[id],c=r.children,d=q?.d
+ r.setAttribute('aria-pressed',i===selected)
+ c[1].textContent=fmt(q?.a,digits(i));c[2].textContent=fmt(q?.b,digits(i))
+ c[3].textContent=Number.isFinite(d)?(d>0?'+':'')+fmt(d)+'%':'—'
+ c[3].className=d>0?'up':d<0?'down':''
+ })
+ const [key,n]=list[selected],q=quotes[key],h=historyData[key]||[],unit=selected===4?' $':' ₺'
+ $('name').textContent=n+' · Satış'
+ $('price').textContent=q?fmt(q.b,selected===1?0:digits(selected))+unit:'—'
+ $('detail').textContent=q?'Makas '+fmt(q.b-q.a,digits(selected))+unit+'  ·  '+(expanded?'Kapat':'Grafik ⌄'):'Fiyat bekleniyor'
+ $('bars').style.display=expanded?'none':''
+ $('plot').style.display=expanded&&h.length>1?'block':'none'
+ $('historyText').textContent=expanded?h.length>1?clock(h[0][0])+' – '+clock(h.at(-1)[0])+' · Satış geçmişi':'Grafik için ikinci kayıt bekleniyor.':''
+ if(expanded&&h.length>1){const a=h.map(x=>x[1]),l=Math.min(...a),diff=Math.max(...a)-l
+ $('line').setAttribute('points',a.map((v,i)=>[300*i/(a.length-1),diff?47-44*(v-l)/diff:25].join(',')).join(' '))}
+ ;[0,1].forEach(i=>{
+ const t=quotes[list[i][0]]?.t,el=$(i?'crypto':'market'),late=Date.now()-t>(i?30000:300000)
+ const info=state[i]||(late?'Gecikmeli':'')
+ el.textContent=(i?'BTC ':'Piyasa ')+(info?info+' ':'')+(t?clock(t):pending[i]?'…':'—')
+ el.style.color=info?'#f2c675':'#adb8c6'
+ })
+ $('times').textContent='Piyasa '+clock(quotes['gram-altin']?.t,true)+' · BTC '+clock(quotes.BTC?.t,true)
+ $('refresh').textContent=pending.some(Boolean)?'…':'↻'
+ calc()
+}
+async function request(url){
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8500)})
+ if(!r.ok)throw Error(r.status)
+ return r.json()
+}
+async function load(i){
+ if(pending[i]||document.hidden)return
+ pending[i]=true;render()
+ try{
+ const j=i?await request('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCTRY').catch(()=>request('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCTRY')):await request('https://finans.truncgil.com/v3/today.json')
+ const t=i?+j.closeTime:Date.parse(j.Update_Date.replace(' ','T')+'+03:00')
+ if(!Number.isFinite(t)||t<=0||t>Date.now()+300000||i&&j.symbol!=='BTCTRY')throw Error()
+ let count=0
+ for(const [id] of list){
+ if((id==='BTC')!==!!i)continue
+ const a=i?+j.bidPrice:parseTR(j[id]?.Buying),b=i?+j.askPrice:parseTR(j[id]?.Selling),d=i?+j.priceChangePercent:parseTR(j[id]?.Change)
+ if(!(a>0&&b>=a&&Number.isFinite(b))||quotes[id]?.t>t){if(!i&&quotes[id]?.t<=t)delete quotes[id];continue}
+ quotes[id]={a,b,d:Number.isFinite(d)?d:null,t};count++
+ const h=historyData[id]??=[]
+ if(h.at(-1)?.[0]!==t)h.push([t,b])
+ if(h.length>120)h.shift()
+ }
+ state[i]=count===(i?1:10)?'':count?'Eksik':'Hata'
+ save('prices',quotes);save('points',historyData)
+ }catch{state[i]='Kesildi'}finally{pending[i]=false;render()}
+}
+$('hero').onclick=()=>{expanded=!expanded;render()}
+$('qty').oninput=()=>{save('qty'+selected,$('qty').value);calc()}
+function refresh(){load(0);load(1)}
+$('refresh').onclick=refresh
+document.addEventListener('visibilitychange',refresh)
+window.addEventListener('online',refresh)
+select(0);refresh();setInterval(()=>load(0),30000);setInterval(()=>load(1),5000)
+</script></body></html>
