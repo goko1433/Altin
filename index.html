@@ -112,23 +112,100 @@ nav button:last-child{flex:.6;font-size:17px}
 @media(max-width:380px){.tools{gap:3px}.tools button{width:33px;height:33px}.title{font-size:20px;gap:5px}.title svg{width:30px}#label{font-size:10px}aside{padding-inline:4px 9px}.row{padding-inline:8px}.row>:first-child{gap:4px}}
 @media(max-height:610px) and (orientation:portrait){:root{--tv:102px}.row{min-height:25px;height:calc((100svh - 300px)/11)}.row.head{height:21px}header{height:34px}aside{height:42px}.row span:last-child{padding:2px 4px}}
 
-section.filtered .row:not(.head){height:clamp(43px,6svh,60px)}
+section.filtered .row:not(.head){height:clamp(40px,6svh,60px)}
+[hidden]{display:none!important}
+:root{--panel:#fff;--sub:#eff1fb;--chosen:#eeefff;--green:#007456;--orange:#b35908}
+html.night{color-scheme:dark;--ink:#f1f3ff;--muted:#aeb7ce;--blue:#aba7ff;--glass:#191d2beb;--line:#2b3042;--panel:#1b2030;--sub:#2a3045;--chosen:#34365c;--green:#5febbb;--orange:#ffc07e;background:#101320}
+.night body{background:radial-gradient(ellipse at 90% 0%,#202c50,transparent 55%),radial-gradient(ellipse at 0 50%,#241f40,transparent 54%),#0c101b}
+body{min-height:100svh}
+.night :is(dialog,#summary,aside,#backup,article){background:linear-gradient(125deg,#202637,#171b2a);color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff0c}
+.night :is(.tools button,#alarms select,#alarms input,#rules button,.exit,#close,input,nav button[aria-pressed=true]){background:var(--sub);color:var(--ink);box-shadow:none}
+.night :is(.up,#crypto.on){color:var(--green)}.night .up{background:#123d37}.night .down{background:#492739;color:#ff90a2}
+.night .row[aria-pressed=true]{background:#31345a;color:#d2d2ff}
+.night nav{background:#101423}.night :is(nav button,#current,#elapsed,#hint,#star){color:var(--muted)}
+.night dialog button:not(.exit,#close){background:#504ede;color:white}
+.night #star[aria-pressed=true]{color:#ffd873}
+nav button{font-size:clamp(11px,3.1vw,14px)}
+.tools{gap:5px}#period{font-weight:700;font-size:12px;color:var(--blue);border-radius:15px;width:48px}
+#theme{font-size:22px}
+#power,#period,.tools button{transition:transform .2s}
+.tools button:active{transform:scale(.9)}
+#power{color:var(--orange)}
+#energy{padding:15px;grid-column:1/-1}
+#energy .flex,#quarter .flex{gap:8px}
+#energy select,#litres,#confirm button:last-child{background:var(--sub);color:var(--ink);border:none;border-radius:13px;padding:10px;font-size:16px;min-width:0;max-width:100%}
+#energy select{width:100%;margin:7px 0}
+#energy h2{margin:2px 0 6px;font-size:19px;letter-spacing:-.6px}
+#energy a,#info a{color:var(--blue);text-decoration:none}
+#energy small{display:block;line-height:1.5}
+#oil{font-size:25px;letter-spacing:-1px;display:block;margin:4px 0}
+#fuelgrid{display:flex;gap:9px;margin:8px 0}
+#fuelgrid button{flex:1;padding:12px;background:var(--sub);border-radius:16px;text-align:left}
+#fuelgrid button[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px var(--blue);background:var(--chosen)}
+#fuelgrid strong{display:block;font-size:clamp(17px,5.3vw,24px);letter-spacing:-.8px;margin-top:7px}
+#fuelgrid svg{vertical-align:middle;width:19px;margin-right:4px}
+#fuelgrid button:first-child svg{color:var(--green)}
+#fuelgrid button:last-child svg{color:var(--orange)}
+#litres{width:80px}#fuelcalc{padding:8px 0}
+#energy hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+#quarter{max-height:95dvh;width:min(96vw,560px);padding:17px}
+#quarter h2{font-size:19px;margin:0}
+#quarter .exit{width:34px}
+#curve{width:100%;height:88px;display:block;margin:8px 0}
+#stats{margin:12px 0;color:var(--blue);font-weight:650}
+#candles{height:clamp(230px,39dvh,350px);margin-top:5px;overflow:hidden;border-radius:12px}
+#candles>div{height:100%}
+#reset,#clear{background:#b72442;color:white;margin:8px 0}
+#info button{margin:5px 0}
+#info{font-size:13px}#info .flex{gap:10px}
+#notice{background:#34365c;color:white}
+@keyframes reveal{from{transform:translateY(6px);opacity:.2}}
+@keyframes trace{from{stroke-dashoffset:1}}
+#energy:not([hidden]){animation:reveal .35s ease-out}
+#line15{stroke-dasharray:1;animation:trace .85s ease-out}
+@media(max-width:400px){.title{font-size:20px;gap:4px}.title svg{width:29px}.tools button{width:33px;height:33px}.tools{gap:4px}#period{width:43px}}
+@media(max-width:355px){.title{font-size:17px}.title svg{display:none}.tools button{width:31px;height:31px}.tools{gap:3px}#period{width:39px;font-size:11px}}
+@media(min-width:940px){#energy{grid-column:2;grid-row:3/5}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#power[aria-pressed=true]{color:var(--orange)}
+#energy .flex>div:first-child{min-width:0}
+#energy #fuelgrid button{transition:box-shadow .22s,background-color .22s}
+#energy #fuelgrid button[aria-pressed=true] svg{animation:reveal .3s}
+@media(max-height:740px){#energy{padding:10px 14px}#energy h2{font-size:16px}#energy hr{margin:6px 0}#energy small{font-size:10.5px}#fuelgrid button{padding:8px}#fuelcalc{padding:4px 0}}
+@media(prefers-reduced-motion:reduce){#energy #fuelgrid button[aria-pressed=true] svg{animation:none}}
 </style></head>
 <body><main>
 <header><div class="title"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="logo" x2="1" y2="1"><stop stop-color="#8885ff"/><stop offset="1" stop-color="#3931cb"/></linearGradient></defs><rect width="36" height="36" rx="12" fill="url(#logo)"/><path d="M7 24 15 10Q17 7 19 10L28 25H18L15 20" fill="none" stroke="white" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="27" cy="10" r="3.2" fill="#ffe39c"/></svg><div>Altın<span>Radar</span></div></div>
-<div class="tools"><button id="bell" aria-label="Fiyat alarmları"><svg viewBox="0 0 24 24"><path d="M5 11a7 7 0 0 1 14 0v3l2 4H3l2-4zM10 21h4M12 2v2"/></svg></button><button id="recap" aria-label="Siz yokken"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg></button><button id="refresh" aria-label="Tabloyu yenile"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 5M20 4v7h-7"/></svg></button><button aria-label="Veri kaynakları" onclick="$('info').showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.3"/></svg></button></div></header>
+<div class="tools"><button id="bell" aria-label="Fiyat alarmları"><svg viewBox="0 0 24 24"><path d="M5 11a7 7 0 0 1 14 0v3l2 4H3l2-4zM10 21h4M12 2v2"/></svg></button><button id="recap" aria-label="Siz yokken"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg></button><button id="period" aria-label="15 dakikalık grafik">15 dk</button><button id="theme">☾</button><button aria-label="Ayarlar ve oturum" onclick="$('info').showModal()"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg></button></div></header>
 <article><div id="backup"><b id="name"></b><strong id="price"></strong><small id="detail"></small><svg id="plot" viewBox="0 0 300 50" preserveAspectRatio="none"><polyline id="line" stroke="#544cef" stroke-width="2" fill="none"/></svg></div><div id="chart"></div></article>
-<nav aria-label="Piyasa filtresi"><button>Tümü</button><button>Metaller</button><button>Döviz</button><button>Kripto</button><button aria-label="Favoriler">★</button></nav>
-<section><div class="row head"><span>Varlık</span><span>Alış</span><span>Satış</span><span>Değişim</span></div><div id="rows"></div><p id="empty" hidden>Favori listen boş. Tümünden bir varlık seçip hesaplayıcının yanındaki yıldıza dokun.</p></section>
+<nav aria-label="Piyasa filtresi"><button>Tümü</button><button>Metaller</button><button>Döviz</button><button>Kripto</button><button id="power">Enerji</button><button aria-label="Favoriler">★</button></nav>
+<section id="energy" hidden>
+<div class="flex"><div><small>ICE · Yakın vadeli kontrat</small><h2>Brent petrol</h2></div><div style="text-align:right"><strong id="oil">—</strong><small>USD / varil</small></div></div>
+<small id="oiltime"></small><small><a href="https://www.oilpriceapi.com/" target="_blank" rel="noopener">OilPriceAPI ↗︎</a> · Üstteki TradingView CFD grafiği farklı fiyat gösterebilir.</small>
+<hr>
+<h2>Akaryakıt</h2>
+<select id="city" aria-label="Fiyat bölgesi"><option value="pendik">İstanbul · Pendik</option></select>
+<div id="fuelgrid"><button id="petrol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h13M5 21V3h10v18M5 11h10m0 3h2q2 0 2 2v1q0 3 3 2V8l-4-4"/></svg>Benzin 95<strong>—</strong></button><button id="diesel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2Q4 12 4 15a8 8 0 0 0 16 0Q20 12 12 2Z M8 15q0 4 4 4"/></svg>Motorin<strong>—</strong></button></div>
+<div class="flex" id="fuelcalc"><label><input inputmode="decimal" id="litres" aria-label="Litre"> litre</label><output id="cost"></output></div>
+<small id="fuelstamp"></small><small id="checked"></small>
+<small><a id="fuelSource" target="_blank" rel="noopener">Petrol Ofisi ↗︎</a> · Liste fiyatı, ₺/litre. İstasyon fiyatı değişebilir.</small>
+</section>
+<section id="prices"><div class="row head"><span>Varlık</span><span>Alış</span><span>Satış</span><span>Değişim</span></div><div id="rows"></div><p id="empty" hidden>Favori listen boş. Tümünden bir varlık seçip hesaplayıcının yanındaki yıldıza dokun.</p></section>
 <aside><button id="star" aria-label="Favoriye ekle">☆</button><label><input id="qty" inputmode="decimal" aria-label="Miktar" value="1"><span id="unit"></span></label><button id="side" aria-label="Alış ve satış arasında geçiş"><small id="label"></small><br><output id="total"></output></button></aside>
 <footer><a id="link" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a><span id="beat">1 sn</span><span id="market"></span><span id="crypto"></span></footer>
-</main><button id="notice" role="status" hidden></button>
+</main><dialog id="quarter"><div class="flex"><h2 id="qname"></h2><button class="exit" onclick="$('quarter').close()" aria-label="Kapat">×</button></div>
+<div id="local15"><div id="stats"></div><svg id="curve" viewBox="0 0 320 94" preserveAspectRatio="none"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#7a76ff" stop-opacity=".35"/><stop offset="1" stop-color="#7a76ff" stop-opacity="0"/></linearGradient></defs><polygon id="area15" fill="url(#wash)"/><polyline id="line15" pathLength="1" stroke="var(--blue)" stroke-width="2.5" fill="none"/></svg><small id="span15"></small></div>
+<div id="tv15"><p>TradingView · 15 dakikalık mumlar</p><div id="candles"></div></div>
+</dialog>
+<dialog id="confirm"><b>Oturum sıfırlansın mı?</b><p>Fiyat geçmişi, dönüş özeti ve hesaplayıcıdaki miktarlar bu cihazdan silinir. Karşılaştırma şu anki fiyatlarla yeniden başlar. Favorilerin, alarmların, bölgen ve tema tercihin korunur.</p><button id="clear">Oturumu sıfırla</button><button onclick="$('confirm').close()">Vazgeç</button></dialog>
+<button id="notice" role="status" hidden></button>
 <dialog id="alarms"><div class="flex"><b>Fiyat alarmı</b><button class="exit" aria-label="Kapat" onclick="$('alarms').close()">×</button></div>
 <form id="rule"><select id="asset" aria-label="Varlık"></select>
 <div class="flex"><select id="dir" aria-label="Koşul"><option value="up">Satış ≥</option><option value="down">Satış ≤</option></select><input id="target" aria-label="Hedef fiyat" inputmode="decimal" required placeholder="Hedef fiyat"></div>
 <p id="current"></p><button>Alarm ekle</button></form>
-<div id="rules"></div><small>Her varlık için bir üst ve bir alt hedef saklanır. Aynı yönde yeni hedef eskisini değiştirir. Sayfa açıkken güncel satış fiyatı hedefe ulaştığında bir kez uyarır. Arka planda bildirim gönderilmez.</small></dialog><dialog id="summary" aria-labelledby="headline"><div class="flex"><b id="headline">Siz yokken</b><button id="close" aria-label="Kapat">×</button></div>
-<small id="elapsed"></small><div id="insights"></div><div id="moves"></div><p id="hint"></p><button id="done">Piyasalara dön</button></dialog><dialog id="info"><label class="flex">Dönüşte otomatik özet <input type="checkbox" id="auto"></label><p>10 saniyeden kısa aralarda özeti saat simgesinden açabilirsin. Hesaplayıcıda tutara dokunarak alış veya satış seçebilirsin.</p><b>Fiyatlar nereden geliyor?</b><p id="times"></p><p id="spread"></p><p>Üst grafik TradingView referans fiyatını gösterir. Tabloda Truncgil alış ve satışları yer alır. Farklı piyasalarda fiyatlar değişebilir. BTC ve ons ABD doları, diğer satırlar TL cinsindendir.</p><p>BTC/USD fiyatları ve 24 saatlik değişim Coinbase üzerinden alınır. Sayfa açıkken tablo saniyede bir kontrol edilir. Yavaş yanıtlarda mevcut istek beklenir. Fiyatların değişim sıklığını kaynaklar belirler. Turuncu nokta gecikmeyi belirtir.</p><p>TradingView simgesi olmayan ürünlerin grafiği bu cihazdaki satış kayıtlarıyla oluşur. Saatler Türkiye saatidir.</p><form method="dialog"><button>Tamam</button></form></dialog>
+<div id="rules"></div><small>Piyasa tablosundaki her varlık için bir üst ve bir alt hedef saklanır. Aynı yönde yeni hedef eskisini değiştirir. Sayfa açıkken güncel satış fiyatı hedefe ulaştığında bir kez uyarır. Arka planda bildirim gönderilmez.</small></dialog><dialog id="summary" aria-labelledby="headline"><div class="flex"><b id="headline">Siz yokken</b><button id="close" aria-label="Kapat">×</button></div>
+<small id="elapsed"></small><div id="insights"></div><div id="moves"></div><p id="hint"></p><button id="done">Piyasalara dön</button></dialog><dialog id="info"><b>Ayarlar ve oturum</b><div class="flex"><button id="refresh">Yenile</button><button id="reset">Oturumu sıfırla</button></div><label class="flex">Dönüşte otomatik özet <input type="checkbox" id="auto"></label><p>10 saniyeden kısa aralarda özeti saat simgesinden açabilirsin. Hesaplayıcıda tutara dokunarak alış veya satış seçebilirsin.</p><b>Fiyatlar nereden geliyor?</b><p id="times"></p><p id="spread"></p><p>Üst grafik TradingView referans fiyatını gösterir. Tabloda Truncgil alış ve satışları yer alır. Farklı piyasalarda fiyatlar değişebilir. BTC ve ons ABD doları, diğer satırlar TL cinsindendir.</p><p>BTC/USD fiyatları ve 24 saatlik değişim Coinbase üzerinden alınır. Sayfa açıkken tablo saniyede bir kontrol edilir. Yavaş yanıtlarda mevcut istek beklenir. Fiyatların değişim sıklığını kaynaklar belirler. Turuncu nokta gecikmeyi belirtir.</p><p>TradingView simgesi olmayan ürünlerin grafiği bu cihazdaki satış kayıtlarıyla oluşur. Saatler Türkiye saatidir. Enerji sekmesinde Brent referans fiyatı saatlik, yakıt dosyaları 15 dakikada bir kontrol edilir. Pendik için Petrol Ofisi kontrolü 30 dakikada bir planlanır. Fiyat değişmese de kontrol zamanı altı saatte bir kaydedilir. Bölge listesi günde iki kez kontrol edilen Depo Dolu verisidir.</p><form method="dialog"><button>Tamam</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
 const list=[
@@ -215,8 +292,120 @@ $('rule').onsubmit=e=>{
 }
 listAlarms()
 
+let energy=false
+const root=document.documentElement
+function theme(night){
+ root.classList.toggle('night',night)
+ $('theme').innerHTML=night?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>'
+ $('theme').setAttribute('aria-label',night?'Açık mod':'Karanlık mod')
+ document.querySelector('meta[name=theme-color]').content=night?'#101320':'#eef1ff'
+}
+theme(get('night',matchMedia('(prefers-color-scheme:dark)').matches))
+$('theme').onclick=()=>{const on=!root.classList.contains('night');save('night',on);theme(on);mount()}
+function chartSymbol(){return energy?'TVC:UKOIL':symbols[selected]}
+function themeName(){return root.classList.contains('night')?'dark':'light'}
+function remove(k){try{localStorage.removeItem('radar3'+k)}catch{}}
+function startOver(){
+ report=null;away=null;opened=now();latest=null
+ for(const k of ['away','lastReport','points','prices','selection','filter','side','litres'])remove(k)
+ for(const k of Object.keys(historyData))delete historyData[k]
+ list.forEach(([id],i)=>{remove('qty'+i);const q=quotes[id];if(q)historyData[id]=[[q.t,q.b]]})
+ sessionStart=copy();side='a';$('litres').value='40'
+ $('recap').classList.remove('new');$('confirm').close();$('info').close()
+ energy=false;filter(0);select(0);persist();tick()
+ $('notice').textContent='Yeni oturum başladı';$('notice').hidden=false
+ clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,2400)
+}
+$('reset').onclick=()=>$('confirm').showModal()
+$('clear').onclick=startOver
+function window15(h,t){
+ const points=h.filter(p=>Number.isFinite(p[1])&&p[1]>0&&p[0]>=t-900000&&p[0]<=t)
+ if(points.length<2)return {points}
+ const values=points.map(p=>p[1]),a=values[0],b=values.at(-1)
+ return {points,lo:Math.min(...values),hi:Math.max(...values),delta:b-a,pct:(b/a-1)*100}
+}
+function draw15(){
+ if(energy)return
+ const [id]=list[selected],d=digits(selected),unit=currency(selected)
+ const {points,lo,hi,delta,pct}=window15(historyData[id]||[],now())
+ const ready=points.length>1
+ $('curve').style.display=ready?'block':'none'
+ $('stats').textContent='Son 15 dk · Satış'
+ if(!ready){$('span15').textContent='Grafik için son 15 dakika içinde en az iki farklı zaman kaydı gerekiyor. Sayfa açıkken bu cihazda birikir.';return}
+ const start=points[0][0],end=points.at(-1)[0],coords=points.map(([t,p])=>[2+316*(t-start)/Math.max(1,end-start),hi===lo?47:86-78*(p-lo)/(hi-lo)].join(',')).join(' ')
+ $('line15').setAttribute('points',coords);$('area15').setAttribute('points','2,94 '+coords+' 318,94')
+ $('stats').textContent+='  '+(delta>0?'+':'')+fmt(delta,d)+unit+'  ('+fmt(pct,3)+'%)'
+ $('span15').textContent=clock(start)+' – '+clock(end)+' · '+points.length+' kayıt · Düşük '+fmt(lo,d)+unit+' · Yüksek '+fmt(hi,d)+unit+' · Bu cihaz'
+}
+$('period').onclick=()=>{
+ $('qname').textContent=energy?'Brent · CFD':list[selected][1]
+ $('local15').hidden=energy;draw15()
+ const symbol=chartSymbol(),slot=$('candles')
+ $('tv15').hidden=!symbol;slot.replaceChildren();$('quarter').showModal()
+ if(!symbol)return
+ const box=document.createElement('div'),s=document.createElement('script')
+ box.className='tradingview-widget-container'
+ box.innerHTML='<div class="tradingview-widget-container__widget"></div>'
+ slot.append(box)
+ s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'
+ s.async=true;s.textContent=JSON.stringify({symbol,interval:'15',timezone:'Europe/Istanbul',theme:themeName(),style:'1',locale:'tr',hide_side_toolbar:true,hide_top_toolbar:true,allow_symbol_change:false,autosize:true,calendar:false,hide_volume:true})
+ s.onerror=()=>slot.textContent='TradingView grafiğine ulaşılamadı.'
+ box.append(s)
+}
+$('quarter').onclose=()=>$('candles').replaceChildren()
+const energyUrls=['https://raw.githubusercontent.com/goko1433/Altin/main/pendik.json','https://raw.githubusercontent.com/ozkurtomer/depo-dolu/main/data/latest.json','https://api.oilpriceapi.com/v1/demo/prices/latest?by_code=BRENT_CRUDE_USD']
+const energyCache=[0,1,2].map(i=>get('energy'+i,null)),busyFuel=new Set()
+let region=get('region','pendik'),grade=get('grade','benzin'),regionStamp=0
+function validPump(q){return q&&[q.benzin,q.motorin].every(x=>Number.isFinite(x)&&x>0&&x<10000)}
+function fuelAmount(q,g,n){return validPump(q)&&Number.isFinite(n)&&n>=0?q[g]*n:NaN}
+function showFuel(){
+ const [pk,all,br]=energyCache,prices=all?.data?.prices
+ if(prices&&regionStamp!==all.at){
+ const city=$('city')
+ city.replaceChildren(new Option('İstanbul · Pendik','pendik'))
+ for(const [k,p] of Object.entries(prices).sort((a,b)=>a[1].name.localeCompare(b[1].name,'tr')))city.add(new Option(p.name,k))
+ if(!prices[region])region='pendik'
+ city.value=region;regionStamp=all.at
+ }
+ if(!prices&&region!=='pendik'&&$('city').options.length===1){$('city').add(new Option(region+' · bekleniyor',region));$('city').value=region}
+ const local=region==='pendik',useLocal=local&&validPump(pk?.data)&&now()-Date.parse(pk.data.checked)<12*3600000
+ const area=local?'istanbul-anadolu':region,chosen=useLocal?pk:prices?.[area]?all:local?pk:null
+ const usePk=chosen&&chosen===pk,q=usePk?pk.data:prices?.[area]
+ const brent=br?.data
+ $('oil').textContent=brent?fmt(brent.price)+' $':'—'
+ $('oiltime').textContent=brent?'Gösterge fiyatı · '+clock(Date.parse(brent.observed_at||brent.updated_at),true)+(now()-Date.parse(brent.observed_at||brent.updated_at)>7200000?' · Eski kayıt':''):'Brent fiyatı bekleniyor'
+ $('fuelstamp').textContent=validPump(q)?(usePk?'Pendik · Kaynak kontrolü ':'Bölge · '+q.name+' · Son değişim ')+clock(Date.parse(usePk?q.checked:q.changedAt),true)+(local&&!usePk?' · Pendik verisi yok, bölge fiyatı gösteriliyor.':''):'Fiyat bekleniyor'
+ $('checked').textContent=chosen?'Verinin alındığı saat '+clock(chosen.at,true)+(now()-chosen.at>1800000||usePk&&!useLocal?' · Eski kayıt':''):'Bağlantıyı kontrol et.'
+ $('fuelSource').href=usePk?'https://www.petrolofisi.com.tr/akaryakit-fiyatlari/istanbul-akaryakit-fiyatlari':'https://github.com/ozkurtomer/depo-dolu'
+ $('fuelSource').textContent=usePk?'Petrol Ofisi ↗︎':'Depo Dolu · EPDK / Petrol Ofisi ↗︎'
+ for(const [btn,g] of [['petrol','benzin'],['diesel','motorin']]){
+ $(btn).setAttribute('aria-pressed',grade===g)
+ $(btn).querySelector('strong').textContent=validPump(q)?fmt(q[g])+' ₺':'—'
+ }
+ $('cost').textContent=fmt(fuelAmount(q,grade,parseAmount($('litres').value)))+' ₺'
+}
+async function loadEnergy(i,force=false){
+ const k='energy'+i,prev=energyCache[i],wait=i===2?3600000:900000
+ if(!navigator.onLine||document.hidden||busyFuel.has(i)||(!force||i===2)&&prev&&now()-prev.at<wait||now()<get('later'+i,0))return
+ busyFuel.add(i)
+ try{
+ const r=await fetch(energyUrls[i],{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ if(!r.ok)throw Error()
+ const j=await r.json(),data=i===2?j.data?.prices?.find(x=>x.code==='BRENT_CRUDE_USD'):j
+ if(i===0&&(!validPump(data)||!Date.parse(data.checked))||i===1&&!validPump(data.prices?.['istanbul-anadolu'])||i===2&&(!(data?.price>0)||!Date.parse(data.observed_at||data.updated_at)))throw Error()
+ energyCache[i]={data,at:now()};save(k,energyCache[i])
+ }catch{save('later'+i,now()+(i===2?3600000:60000))}
+ finally{busyFuel.delete(i);if(energy)showFuel()}
+}
+function syncFuel(force=false){for(let i=0;i<(energy?3:2);i++)loadEnergy(i,force)}
+$('city').onchange=()=>{region=$('city').value;save('region',region);showFuel()}
+$('litres').value=get('litres','40')
+$('litres').oninput=()=>{save('litres',$('litres').value);showFuel()}
+for(const [btn,g] of [['petrol','benzin'],['diesel','motorin']])$(btn).onclick=()=>{grade=g;save('grade',g);showFuel()}
+setInterval(()=>{if(!document.hidden){syncFuel();if(energy)showFuel()}},60000)
+
 function mount(){
- const symbol=symbols[selected],slot=$('chart'),key=++token
+ const symbol=chartSymbol(),slot=$('chart'),key=++token
  chartReady=false;slot.replaceChildren();$('backup').hidden=false
  $('link').hidden=!symbol
  if(!symbol)return
@@ -227,12 +416,12 @@ function mount(){
  slot.append(box)
  script.async=true
  script.src='https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js'
- script.textContent=JSON.stringify({symbol,width:'100%',height:slot.clientHeight,autosize:false,locale:'tr',dateRange:'1D',colorTheme:'light',isTransparent:false})
+ script.textContent=JSON.stringify({symbol,width:'100%',height:slot.clientHeight,autosize:false,locale:'tr',dateRange:'1D',colorTheme:themeName(),isTransparent:false})
  script.onerror=()=>{if(key===token){slot.replaceChildren();render()}}
  const observer=new MutationObserver(()=>{
  const frame=box.querySelector('iframe')
  if(!frame)return
- observer.disconnect();frame.title=list[selected][1]+' TradingView'
+ observer.disconnect();frame.title=(energy?'Brent':list[selected][1])+' TradingView'
  frame.addEventListener('load',()=>{if(key===token){box.style.opacity='1';chartReady=true;$('backup').hidden=true}})
  })
  observer.observe(box,{subtree:true,childList:true})
@@ -253,14 +442,20 @@ $('star').onclick=()=>{
 $('side').onclick=()=>{side=side==='a'?'b':'a';save('side',side);calc()}
 function select(i){selected=i;save('selection',i);star();$('qty').value=get('qty'+i,'1');mount();render()}
 function filter(g){
- active=g;save('filter',g)
+ const hadEnergy=energy
+ energy=g===5;active=g;save('filter',g)
+ $('energy').hidden=!energy;$('prices').hidden=energy;document.querySelector('aside').hidden=energy
+ $('bell').hidden=energy
+ if(energy){showFuel();syncFuel()}
+ if(energy!==hadEnergy){mount();render()}
  $('empty').hidden=g!==4||favorites.size>0
- document.querySelector('section').classList.toggle('filtered',!!g)
- document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===g))
+ $('prices').classList.toggle('filtered',!!g)
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',[0,1,2,3,5,4][i]===g))
  Array.from($('rows').children).forEach((r,i)=>r.hidden=g===4?!favorites.has(i):!!g&&group[i]!==g)
+ if(energy)return
  if(g===4){if(favorites.size&&!favorites.has(selected))select([...favorites][0])}else if(g&&group[selected]!==g)select(group.indexOf(g))
 }
-document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>filter(i))
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>filter([0,1,2,3,5,4][i]))
 list.forEach(([id,n,s],i)=>{
  const row=document.createElement('button')
  row.className='row'
@@ -276,11 +471,16 @@ function render(){
  c[3].textContent=Number.isFinite(d)?(d>0?'+':'')+fmt(d)+'%':'—'
  c[3].className=d>0?'up':d<0?'down':''
  })
- const [key,n]=list[selected],q=quotes[key],h=historyData[key]||[],unit=[1,4].includes(selected)?' $':' ₺'
+ const [key,n]=list[selected],q=quotes[key],h=energy?[]:(historyData[key]||[]),unit=[1,4].includes(selected)?' $':' ₺'
  $('name').textContent=n+' · Satış'
  $('price').textContent=q?fmt(q.b,digits(selected))+unit:'—'
  $('detail').textContent=q?'Makas '+fmt(q.b-q.a,digits(selected))+unit+' · '+clock(q.t)+(h.length<2?' · İlk kayıt':' · Cihaz geçmişi'):'Fiyatlar alınıyor…'
- $('spread').textContent=n+' · '+$('detail').textContent
+ if(energy){
+ $('name').textContent='Brent · USD / varil'
+ $('price').textContent=energyCache[2]?fmt(energyCache[2].data.price)+' $':'—'
+ $('detail').textContent='Yakın vadeli kontrat · OilPriceAPI'
+ }
+ $('spread').textContent=(energy?'Brent':n)+' · '+$('detail').textContent
  $('plot').style.display=h.length>1?'block':'none'
  if(h.length>1){const a=h.map(x=>x[1]),l=Math.min(...a),diff=Math.max(...a)-l
  $('line').setAttribute('points',a.map((v,i)=>[300*i/(a.length-1),diff?47-44*(v-l)/diff:25].join(',')).join(' '))}
@@ -356,7 +556,7 @@ function accept(id,a,b,d,t){
  if(!sessionStart)sessionStart={at:opened,prices:{}}
  sessionStart.prices[id]??={b,t}
  const h=historyData[id]??=[]
- if(!h.length||t-h.at(-1)[0]>=1000){h.push([t,b]);if(h.length>120)h.shift()}
+ if(!h.length||Math.floor(t/1000)>Math.floor(h.at(-1)[0]/1000)){h.push([t,b]);while(h.length>901||h.length&&h[0][0]<t-900000)h.shift()}
  if(report?.prices[id]&&!report.after[id]&&t>report.prices[id].t&&now()-report.until<120000){
  report.after[id]={b,t};report.dirty=true;save('lastReport',report)
  }
@@ -416,6 +616,7 @@ function tick(){
  if(!navigator.onLine)state[0]='Çevrimdışı';else if(now()-lastMarket>9000)state[0]=lastMarket?'Kesildi':'Kayıt'
  if(now()-(quotes.BTCUSD?.t||0)>15000)state[1]='Kesildi'
  render()
+ if($('quarter').open)draw15()
  poll(0);poll(1)
  if(now()-lastTick>3000){poll(2);poll(3)}
 }
@@ -431,12 +632,12 @@ function pause(){
 function start(){
  if(document.hidden)return
  asleep=false;opened=now();sessionStart=copy()
- resumeReport();tick();stream()
+ resumeReport();tick();stream();syncFuel()
 }
 $('qty').oninput=()=>{save('qty'+selected,$('qty').value);calc()}
 $('refresh').onclick=()=>{
  if(!motion.matches)$('refresh').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:620})
- tick();stream()
+ tick();stream();syncFuel(true);$('info').close()
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else if(asleep)start()})
 window.addEventListener('pagehide',pause)
