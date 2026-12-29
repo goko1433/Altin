@@ -94,17 +94,41 @@ dialog[open]{animation:slide .3s cubic-bezier(.2,.8,.2,1)}
 #insights{margin:10px 0}
 @media(max-height:750px){#moves div{padding:3px 0}#summary{padding:12px}#hint{margin:6px 0}}
 @media(prefers-reduced-motion:reduce){#backup:after{animation:none}}
+#star{font:25px Arial;min-width:32px;color:#656987}#star[aria-pressed=true]{color:#bf7700}
+#side{margin-left:auto;text-align:right;min-width:0}output{display:inline-block;max-width:100%;overflow:auto;white-space:nowrap;vertical-align:bottom}
+#label:after{content:' ⇄';color:var(--blue)}
+aside{padding-inline:8px 12px;gap:5px}aside input{width:clamp(62px,19vw,110px)}
+nav button:last-child{flex:.6;font-size:17px}
+#empty{padding:16px;text-align:center;color:var(--muted);line-height:1.5}
+#bell{position:relative}#bell.active:before{content:'';width:8px;height:8px;border-radius:50%;background:#ff8f00;position:absolute;right:1px;top:0;border:2px solid white}
+#alarms b{font-size:22px}#alarms select,#alarms input{border:0;background:#eff1fb;padding:11px 8px;border-radius:12px;width:100%;font-size:16px;color:var(--ink)}
+#rule{margin:15px 0}#rule .flex{gap:8px;margin-top:8px}#dir{max-width:105px}
+#current{font-size:13px;color:var(--muted)}#rules .flex{border-top:1px solid var(--line);padding:7px 0}
+#rules button,.exit{padding:6px 10px;width:auto;background:#f1f2fc;color:var(--blue)}
+#rules{margin-bottom:12px}
+#notice{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 8px);left:50%;transform:translateX(-50%);background:#222540;color:white;padding:15px;border-radius:18px;width:min(95%,450px);box-shadow:0 6px 25px #0003}
+#auto{width:23px;height:23px;accent-color:var(--blue)}
+#info,#alarms{max-height:90dvh;overflow:auto}
+@media(max-width:380px){.tools{gap:3px}.tools button{width:33px;height:33px}.title{font-size:20px;gap:5px}.title svg{width:30px}#label{font-size:10px}aside{padding-inline:4px 9px}.row{padding-inline:8px}.row>:first-child{gap:4px}}
+@media(max-height:610px) and (orientation:portrait){:root{--tv:102px}.row{min-height:25px;height:calc((100svh - 300px)/11)}.row.head{height:21px}header{height:34px}aside{height:42px}.row span:last-child{padding:2px 4px}}
+
+section.filtered .row:not(.head){height:clamp(43px,6svh,60px)}
 </style></head>
 <body><main>
 <header><div class="title"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="logo" x2="1" y2="1"><stop stop-color="#8885ff"/><stop offset="1" stop-color="#3931cb"/></linearGradient></defs><rect width="36" height="36" rx="12" fill="url(#logo)"/><path d="M7 24 15 10Q17 7 19 10L28 25H18L15 20" fill="none" stroke="white" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="27" cy="10" r="3.2" fill="#ffe39c"/></svg><div>Altın<span>Radar</span></div></div>
-<div class="tools"><button id="recap" aria-label="Siz yokken"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg></button><button id="refresh" aria-label="Tabloyu yenile"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 5M20 4v7h-7"/></svg></button><button aria-label="Veri kaynakları" onclick="$('info').showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.3"/></svg></button></div></header>
+<div class="tools"><button id="bell" aria-label="Fiyat alarmları"><svg viewBox="0 0 24 24"><path d="M5 11a7 7 0 0 1 14 0v3l2 4H3l2-4zM10 21h4M12 2v2"/></svg></button><button id="recap" aria-label="Siz yokken"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg></button><button id="refresh" aria-label="Tabloyu yenile"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 5M20 4v7h-7"/></svg></button><button aria-label="Veri kaynakları" onclick="$('info').showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.3"/></svg></button></div></header>
 <article><div id="backup"><b id="name"></b><strong id="price"></strong><small id="detail"></small><svg id="plot" viewBox="0 0 300 50" preserveAspectRatio="none"><polyline id="line" stroke="#544cef" stroke-width="2" fill="none"/></svg></div><div id="chart"></div></article>
-<nav aria-label="Piyasa filtresi"><button>Tümü</button><button>Metaller</button><button>Döviz</button><button>Kripto</button></nav>
-<section><div class="row head"><span>Varlık</span><span>Alış</span><span>Satış</span><span>Değişim</span></div><div id="rows"></div></section>
-<aside><label><input id="qty" inputmode="decimal" aria-label="Miktar" value="1"><span id="unit"></span></label><div style="text-align:right"><small id="label"></small><br><output id="total"></output></div></aside>
+<nav aria-label="Piyasa filtresi"><button>Tümü</button><button>Metaller</button><button>Döviz</button><button>Kripto</button><button aria-label="Favoriler">★</button></nav>
+<section><div class="row head"><span>Varlık</span><span>Alış</span><span>Satış</span><span>Değişim</span></div><div id="rows"></div><p id="empty" hidden>Favori listen boş. Tümünden bir varlık seçip hesaplayıcının yanındaki yıldıza dokun.</p></section>
+<aside><button id="star" aria-label="Favoriye ekle">☆</button><label><input id="qty" inputmode="decimal" aria-label="Miktar" value="1"><span id="unit"></span></label><button id="side" aria-label="Alış ve satış arasında geçiş"><small id="label"></small><br><output id="total"></output></button></aside>
 <footer><a id="link" href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a><span id="beat">1 sn</span><span id="market"></span><span id="crypto"></span></footer>
-</main><dialog id="summary" aria-labelledby="headline"><div class="flex"><b id="headline">Siz yokken</b><button id="close" aria-label="Kapat">×</button></div>
-<small id="elapsed"></small><div id="insights"></div><div id="moves"></div><p id="hint"></p><button id="done">Piyasalara dön</button></dialog><dialog id="info"><b>Fiyatlar nereden geliyor?</b><p id="times"></p><p id="spread"></p><p>Üst grafik TradingView referans fiyatını gösterir. Tabloda Truncgil alış ve satışları yer alır. Farklı piyasalarda fiyatlar değişebilir. BTC ve ons ABD doları, diğer satırlar TL cinsindendir.</p><p>BTC/USD fiyatları ve 24 saatlik değişim Coinbase üzerinden alınır. Sayfa açıkken tablo saniyede bir kontrol edilir. Yavaş yanıtlarda mevcut istek beklenir. Fiyatların değişim sıklığını kaynaklar belirler. Turuncu nokta gecikmeyi belirtir.</p><p>TradingView simgesi olmayan ürünlerin grafiği bu cihazdaki satış kayıtlarıyla oluşur. Saatler Türkiye saatidir.</p><form method="dialog"><button>Tamam</button></form></dialog>
+</main><button id="notice" role="status" hidden></button>
+<dialog id="alarms"><div class="flex"><b>Fiyat alarmı</b><button class="exit" aria-label="Kapat" onclick="$('alarms').close()">×</button></div>
+<form id="rule"><select id="asset" aria-label="Varlık"></select>
+<div class="flex"><select id="dir" aria-label="Koşul"><option value="up">Satış ≥</option><option value="down">Satış ≤</option></select><input id="target" aria-label="Hedef fiyat" inputmode="decimal" required placeholder="Hedef fiyat"></div>
+<p id="current"></p><button>Alarm ekle</button></form>
+<div id="rules"></div><small>Her varlık için bir üst ve bir alt hedef saklanır. Aynı yönde yeni hedef eskisini değiştirir. Sayfa açıkken güncel satış fiyatı hedefe ulaştığında bir kez uyarır. Arka planda bildirim gönderilmez.</small></dialog><dialog id="summary" aria-labelledby="headline"><div class="flex"><b id="headline">Siz yokken</b><button id="close" aria-label="Kapat">×</button></div>
+<small id="elapsed"></small><div id="insights"></div><div id="moves"></div><p id="hint"></p><button id="done">Piyasalara dön</button></dialog><dialog id="info"><label class="flex">Dönüşte otomatik özet <input type="checkbox" id="auto"></label><p>10 saniyeden kısa aralarda özeti saat simgesinden açabilirsin. Hesaplayıcıda tutara dokunarak alış veya satış seçebilirsin.</p><b>Fiyatlar nereden geliyor?</b><p id="times"></p><p id="spread"></p><p>Üst grafik TradingView referans fiyatını gösterir. Tabloda Truncgil alış ve satışları yer alır. Farklı piyasalarda fiyatlar değişebilir. BTC ve ons ABD doları, diğer satırlar TL cinsindendir.</p><p>BTC/USD fiyatları ve 24 saatlik değişim Coinbase üzerinden alınır. Sayfa açıkken tablo saniyede bir kontrol edilir. Yavaş yanıtlarda mevcut istek beklenir. Fiyatların değişim sıklığını kaynaklar belirler. Turuncu nokta gecikmeyi belirtir.</p><p>TradingView simgesi olmayan ürünlerin grafiği bu cihazdaki satış kayıtlarıyla oluşur. Saatler Türkiye saatidir.</p><form method="dialog"><button>Tamam</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
 const list=[
@@ -115,13 +139,24 @@ let selected=0
 const quotes=get('prices',{}),historyData=get('points',{}),pending=[false,false],state=['Kayıt','Kayıt']
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'
 const digits=i=>[2,3,10].includes(i)?4:2
-const parseTR=v=>typeof v==='number'?v:Number(String(v).replace(/[$%.]/g,'').replace(',','.'))
+const parseTR=v=>{
+ if(typeof v==='number')return v
+ const clean=String(v).trim().replace(/[$%]/g,'')
+ return /^-?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?$/.test(clean)?Number(clean.replace(/\./g,'').replace(',','.')):NaN
+}
 const clock=(t,full=false)=>t?new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',...(full?{dateStyle:'short'}:{}),timeStyle:'medium'}):'—'
+let side=get('side','a')
+function parseAmount(raw){
+ let value=raw.trim().replace(/[\u00a0\u202f ]/g,'')
+ if(/^\d{1,3}(?:\.\d{3})+,\d+$/.test(value))value=value.replace(/\./g,'')
+ value=value.replace(',','.')
+ return /^\d*\.?\d+$/.test(value)&&Number.isFinite(+value)?+value:NaN
+}
 function calc(){
- const [id,n,s,u]=list[selected],v=$('qty').value.trim().replace(',','.')
+ const [id,n,s,u]=list[selected],v=parseAmount($('qty').value)
  $('unit').textContent=u||([2,3,10].includes(selected)?id:'adet')
- $('label').textContent=n+' · alış değeri'
- $('total').textContent=/^\d*\.?\d+$/.test(v)?fmt(+v*quotes[id]?.a)+([1,4].includes(selected)?' $':' ₺'):'—'
+ $('label').textContent=n+(side==='a'?' · alış':' · satış')
+ $('total').textContent=Number.isFinite(v)?fmt(v*quotes[id]?.[side])+([1,4].includes(selected)?' $':' ₺'):'—'
 }
 const symbols=['FX_IDC:XAUTRYG','COINBASE:BTCUSD','FX_IDC:USDTRY','FX_IDC:EURTRY','OANDA:XAUUSD',null,null,null,null,null,'FX_IDC:GBPTRY']
 const group=[1,3,2,2,1,1,1,1,1,1,2]
@@ -131,6 +166,55 @@ const icon=i=>'<svg viewBox="0 0 30 30">'+({
 3:'<circle cx="15" cy="15" r="15" fill="#2446af"/><circle cx="15" cy="15" r="9" stroke="#ffda35" stroke-width="2.5" stroke-dasharray="2.35 2.36" fill="none"/>',
 10:'<path fill="#23437e" d="M0 0H30V30H0Z"/><path stroke="white" stroke-width="6" d="M0 4L30 26M0 26L30 4"/><path stroke="#d6334b" stroke-width="2" d="M0 4L30 26M0 26L30 4"/><path stroke="white" stroke-width="9" d="M0 15H30M15 0V30"/><path stroke="#d6334b" stroke-width="5" d="M0 15H30M15 0V30"/>'
 })[i]+'</svg>'
+const rules=get('rules',{})
+function currency(i){return [1,4].includes(i)?' $':' ₺'}
+function fresh(q,i){return q&&now()-q.t<(i===1?30000:300000)}
+function currentPrice(){
+ const i=+$('asset').value,q=quotes[list[i][0]]
+ $('current').textContent=q?'Satış '+fmt(q.b,digits(i))+currency(i)+' · '+clock(q.t)+(fresh(q,i)?'':' · Gecikmeli'):'Veri bekleniyor'
+}
+function listAlarms(){
+ $('rules').replaceChildren()
+ $('bell').classList.toggle('active',Object.values(rules).some(x=>!x.hit))
+ for(const [key,r] of Object.entries(rules)){
+ const line=document.createElement('div'),remove=document.createElement('button')
+ line.className='flex'
+ line.textContent=list[r.i][1]+(r.up?' ≥ ':' ≤ ')+fmt(r.value,digits(r.i))+currency(r.i)+(r.hit?' · '+clock(r.hit)+' ✓':'')
+ remove.textContent='Sil'
+ remove.onclick=()=>{delete rules[key];save('rules',rules);listAlarms()}
+ line.append(remove);$('rules').append(line)
+ }
+}
+function matchesTarget(r,i,q){
+ return r.i===i&&!r.hit&&q.t>r.since&&(r.up?q.b>=r.value:q.b<=r.value)
+}
+function checkAlert(id,q){
+ const i=list.findIndex(x=>x[0]===id)
+ if(!fresh(q,i))return
+ for(const r of Object.values(rules)){
+ if(!matchesTarget(r,i,q))continue
+ r.hit=q.t;save('rules',rules);listAlarms()
+ $('notice').textContent=list[i][1]+' · Satış '+fmt(q.b,digits(i))+currency(i)+'  ✓  Hedefe ulaştı'
+ $('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,12000)
+ }
+}
+let noticeTimer
+list.forEach(([,n],i)=>$('asset').add(new Option(n+currency(i),i)))
+$('asset').onchange=()=>{$('target').value='';$('target').setCustomValidity('');currentPrice()}
+$('notice').onclick=()=>{$('notice').hidden=true;$('bell').click()}
+$('bell').onclick=()=>{$('asset').value=selected;$('asset').onchange();listAlarms();$('alarms').showModal()}
+$('target').oninput=$('dir').onchange=()=>$('target').setCustomValidity('')
+$('rule').onsubmit=e=>{
+ e.preventDefault()
+ const i=+$('asset').value,v=parseAmount($('target').value),value=Number(v.toFixed(digits(i))),up=$('dir').value==='up',q=quotes[list[i][0]]
+ if(!(value>0)||!Number.isFinite(value)||fresh(q,i)&&(up?value<=q.b:value>=q.b)){
+ $('target').setCustomValidity('Pozitif ve seçilen yönde henüz ulaşılmamış bir hedef gir.');$('target').reportValidity();return
+ }
+ rules[i+'-'+up]={i,up,value,since:Math.max(now(),q?.t||0)}
+ save('rules',rules);listAlarms();$('target').value=''
+}
+listAlarms()
+
 function mount(){
  const symbol=symbols[selected],slot=$('chart'),key=++token
  chartReady=false;slot.replaceChildren();$('backup').hidden=false
@@ -156,11 +240,25 @@ function mount(){
  setTimeout(()=>{observer.disconnect();if(key===token&&!chartReady){slot.replaceChildren();render()}},30000)
 }
 new ResizeObserver(()=>{const f=$('chart').querySelector('iframe');if(f)f.style.height=$('chart').clientHeight+'px'}).observe($('chart'))
-function select(i){selected=i;$('qty').value=get('qty'+i,'1');mount();render()}
+const favorites=new Set(get('favorites',[]))
+let active=0
+function star(){
+ const on=favorites.has(selected)
+ $('star').textContent=on?'★':'☆';$('star').setAttribute('aria-pressed',on);$('star').setAttribute('aria-label',on?'Favoriden çıkar':'Favoriye ekle')
+}
+$('star').onclick=()=>{
+ if(favorites.has(selected))favorites.delete(selected);else favorites.add(selected)
+ save('favorites',[...favorites]);star();if(active===4)filter(4)
+}
+$('side').onclick=()=>{side=side==='a'?'b':'a';save('side',side);calc()}
+function select(i){selected=i;save('selection',i);star();$('qty').value=get('qty'+i,'1');mount();render()}
 function filter(g){
+ active=g;save('filter',g)
+ $('empty').hidden=g!==4||favorites.size>0
+ document.querySelector('section').classList.toggle('filtered',!!g)
  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===g))
- Array.from($('rows').children).forEach((r,i)=>r.hidden=!!g&&group[i]!==g)
- if(g&&group[selected]!==g)select(group.indexOf(g))
+ Array.from($('rows').children).forEach((r,i)=>r.hidden=g===4?!favorites.has(i):!!g&&group[i]!==g)
+ if(g===4){if(favorites.size&&!favorites.has(selected))select([...favorites][0])}else if(g&&group[selected]!==g)select(group.indexOf(g))
 }
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>filter(i))
 list.forEach(([id,n,s],i)=>{
@@ -192,7 +290,7 @@ function render(){
  $('market').textContent=(state[0]?state[0]+' ':'Tablo ')+clock(quotes[selected===1?'gram-altin':key]?.t)
  $('times').textContent='Gram '+clock(quotes['gram-altin']?.t,true)+' · Ons '+clock(quotes.ons?.t,true)+' · BTC '+clock(quotes.BTCUSD?.t,true)
  $('beat').classList.toggle('ok',!document.hidden&&navigator.onLine&&(Date.now()-lastMarket<7000||live))
- if($('summary').open&&(!report||report.dirty)){summaryView();if(report)report.dirty=false}
+ if($('alarms').open)currentPrice();if($('summary').open&&(!report||report.dirty||now()-report.until>=120000&&!report.expired)){summaryView();if(report){report.dirty=false;report.expired=now()-report.until>=120000}}
  calc()
 }
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -238,17 +336,23 @@ function showSummary(){
 }
 $('recap').onclick=showSummary
 $('close').onclick=$('done').onclick=()=>$('summary').close()
+$('auto').checked=get('auto',true)
+$('auto').onchange=()=>save('auto',$('auto').checked)
 function resumeReport(){
  if(!away?.at||!Object.keys(away.prices).length)return
+ if($('summary').open)$('summary').close()
  report={...away,until:now(),after:{}}
  save('lastReport',report);save('away',null);away=null
  $('recap').classList.add('new')
  const current=report
- setTimeout(()=>{if(current===report&&!document.hidden&&!$('info').open)showSummary()},1500)
+ setTimeout(()=>{if(current===report&&report.until-report.at>=10000&&$('auto').checked&&!document.hidden&&!document.querySelector('dialog[open]')&&document.activeElement?.tagName!=='INPUT')showSummary()},1500)
 }
 function accept(id,a,b,d,t){
- if(!(a>0&&b>=a&&Number.isFinite(b)&&t>0&&t<now()+300000)||quotes[id]?.t>t)return false
- const q=quotes[id]={a,b,d:Number.isFinite(d)?d:null,t}
+ if(!(a>0&&b>=a&&Number.isFinite(b)&&t>0&&t<now()+300000))return false
+ const prev=quotes[id]
+ if(prev?.t===t&&prev.a===a&&prev.b===b&&prev.d==null&&Number.isFinite(d))prev.d=d
+ if(prev?.t>=t)return false
+ const q=quotes[id]={a,b,d:Number.isFinite(d)?d:null,t};checkAlert(id,q)
  if(!sessionStart)sessionStart={at:opened,prices:{}}
  sessionStart.prices[id]??={b,t}
  const h=historyData[id]??=[]
@@ -281,7 +385,8 @@ async function poll(k){
  })
  lastMarket=now();state[0]=''
  }else if(k===2){
- if(accept('BTCUSD',+j.bid,+j.ask,opening>0?(+j.price/opening-1)*100:null,Date.parse(j.time)))state[1]=''
+ const ts=Date.parse(j.time)
+ if(accept('BTCUSD',+j.bid,+j.ask,opening>0?(+j.price/opening-1)*100:null,ts)||quotes.BTCUSD?.t===ts)state[1]=''
  }else{opening=+j.open;delay[3]=now()+60000}
  fail[k]=0
  }catch{
@@ -308,7 +413,7 @@ function tick(){
  const m=latest;latest=null;opening=+m.open_24h||opening
  if(accept('BTCUSD',+m.best_bid,+m.best_ask,opening>0?(+m.price/opening-1)*100:null,Date.parse(m.time)))state[1]=''
  }
- if(now()-lastMarket>9000)state[0]=lastMarket?'Kesildi':'Kayıt'
+ if(!navigator.onLine)state[0]='Çevrimdışı';else if(now()-lastMarket>9000)state[0]=lastMarket?'Kesildi':'Kayıt'
  if(now()-(quotes.BTCUSD?.t||0)>15000)state[1]='Kesildi'
  render()
  poll(0);poll(1)
@@ -325,7 +430,7 @@ function pause(){
 }
 function start(){
  if(document.hidden)return
- asleep=false;opened=now();sessionStart=null
+ asleep=false;opened=now();sessionStart=copy()
  resumeReport();tick();stream()
 }
 $('qty').oninput=()=>{save('qty'+selected,$('qty').value);calc()}
@@ -337,7 +442,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();els
 window.addEventListener('pagehide',pause)
 window.addEventListener('pageshow',()=>{if(asleep)start()})
 window.addEventListener('online',()=>{tick();stream()})
-select(0);filter(0);start()
+select(list[get('selection',0)]?get('selection',0):0);filter(get('filter',0));start()
 setInterval(tick,1000)
 setInterval(()=>{if(!document.hidden)persist()},12000)
 </script></body></html>
