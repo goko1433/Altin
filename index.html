@@ -46,7 +46,7 @@ dialog{background:#22232a;color:white;border:none;border-radius:22px;max-width:m
 <section id="convert" class="flex"><label><input id="qty" inputmode="decimal" aria-label="Miktar" value="1"><span id="unit"></span></label><div style="text-align:right"><small id="label"></small><br><output id="total"></output></div></section>
 <footer><span id="market"></span><span id="crypto"></span><button onclick="document.querySelector('dialog').showModal()">Bilgi ⓘ</button></footer>
 </main>
-<dialog><b>Fiyat bilgileri</b><p id="times"></p><p>Truncgil Finans · Altın, gümüş ve döviz 30 saniyede bir kontrol edilir. Ons dolar, diğer fiyatlar TL cinsindendir. Fiyatlar gecikebilir.</p><p>Binance BTC/TRY · En iyi alış ve satış, 24 saatlik değişim. Sayfa açıkken 5 saniyede bir sorgulanır.</p><p>Bir satıra dokunarak hesaplamayı değiştir. Üst karta dokunarak bu tarayıcıda biriken son 120 fiyat kaydını gör. Saatler Türkiye saatidir.</p><form method="dialog"><button>Tamam</button></form></dialog>
+<dialog><b>Fiyat bilgileri</b><p id="times"></p><p>Truncgil Finans · Altın, gümüş ve döviz 30 saniyede bir kontrol edilir. Ons dolar, diğer fiyatlar TL cinsindendir. Sarı isimler gecikmiş veriyi belirtir. Ons için ayrı kaynak zamanı geçerlidir.</p><p>Binance BTC/TRY · En iyi alış ve satış, 24 saatlik değişim. Sayfa açıkken 5 saniyede bir sorgulanır.</p><p>Bir satıra dokunarak hesaplamayı değiştir. Üst karta dokunarak bu tarayıcıda biriken son 120 fiyat kaydını gör. Saatler Türkiye saatidir.</p><form method="dialog"><button>Tamam</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id)
 const list=[
@@ -76,6 +76,7 @@ function render(){
  list.forEach(([id],i)=>{
  const r=$('rows').children[i],q=quotes[id],c=r.children,d=q?.d
  r.setAttribute('aria-pressed',i===selected)
+ r.children[0].style.color=q&&Date.now()-q.t>(i===1?30000:300000)?'#ffd27e':''
  c[1].textContent=fmt(q?.a,digits(i));c[2].textContent=fmt(q?.b,digits(i))
  c[3].textContent=Number.isFinite(d)?(d>0?'+':'')+fmt(d)+'%':'—'
  c[3].className=d>0?'up':d<0?'down':''
@@ -90,12 +91,12 @@ function render(){
  if(expanded&&h.length>1){const a=h.map(x=>x[1]),l=Math.min(...a),diff=Math.max(...a)-l
  $('line').setAttribute('points',a.map((v,i)=>[300*i/(a.length-1),diff?47-44*(v-l)/diff:25].join(',')).join(' '))}
  ;[0,1].forEach(i=>{
- const t=quotes[list[i][0]]?.t,el=$(i?'crypto':'market'),late=Date.now()-t>(i?30000:300000)
+ const t=quotes[list[i?1:selected===1?0:selected][0]]?.t,el=$(i?'crypto':'market'),late=Date.now()-t>(i?30000:300000)
  const info=state[i]||(late?'Gecikmeli':'')
  el.textContent=(i?'BTC ':'Piyasa ')+(info?info+' ':'')+(t?clock(t):pending[i]?'…':'—')
  el.style.color=info?'#f2c675':'#adb8c6'
  })
- $('times').textContent='Piyasa '+clock(quotes['gram-altin']?.t,true)+' · BTC '+clock(quotes.BTC?.t,true)
+ $('times').textContent='Piyasa '+clock(quotes['gram-altin']?.t,true)+' · Ons '+clock(quotes.ons?.t,true)+' · BTC '+clock(quotes.BTC?.t,true)
  $('refresh').textContent=pending.some(Boolean)?'…':'↻'
  calc()
 }
@@ -108,13 +109,21 @@ async function load(i){
  if(pending[i]||document.hidden)return
  pending[i]=true;render()
  try{
- const j=i?await request('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCTRY').catch(()=>request('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCTRY')):await request('https://finans.truncgil.com/v3/today.json')
- const t=i?+j.closeTime:Date.parse(j.Update_Date.replace(' ','T')+'+03:00')
+ const fast=i?null:request('https://finans.truncgil.com/v4/today.json').catch(()=>null)
+ const j=i?await request('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCTRY').catch(()=>request('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCTRY')):await request('https://finans.truncgil.com/v3/today.json').catch(()=>null)
+ const v4=await fast
+ const aliases=['GRA','','USD','EUR','ONS','GUMUS','CEYREKALTIN','YARIMALTIN','TAMALTIN','CUMHURIYETALTINI','GBP']
+ const time=x=>Date.parse((x?.Update_Date||'').replace(' ','T')+'+03:00')
+ let t=i?+j.closeTime:Math.max(time(j)||0,time(v4)||0)
  if(!Number.isFinite(t)||t<=0||t>Date.now()+300000||i&&j.symbol!=='BTCTRY')throw Error()
  let count=0
- for(const [id] of list){
+ for(const [idx,[id]] of list.entries()){
  if((id==='BTC')!==!!i)continue
- const a=i?+j.bidPrice:parseTR(j[id]?.Buying),b=i?+j.askPrice:parseTR(j[id]?.Selling),d=i?+j.priceChangePercent:parseTR(j[id]?.Change)
+ const fresh=v4?.[aliases[idx]]
+ const use= !i && fresh?.Buying>0 && fresh.Selling>=fresh.Buying && (time(v4)>=(time(j)||0)||!j?.[id])
+ if(!i)t=time(use?v4:j)
+ if(!Number.isFinite(t))continue
+ const a=i?+j.bidPrice:use?fresh.Buying:parseTR(j[id]?.Buying),b=i?+j.askPrice:use?fresh.Selling:parseTR(j[id]?.Selling),d=i?+j.priceChangePercent:use?fresh.Change:parseTR(j[id]?.Change)
  if(!(a>0&&b>=a&&Number.isFinite(b))||quotes[id]?.t>t){if(!i&&quotes[id]?.t<=t)delete quotes[id];continue}
  quotes[id]={a,b,d:Number.isFinite(d)?d:null,t};count++
  const h=historyData[id]??=[]
