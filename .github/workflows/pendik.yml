@@ -1,0 +1,36 @@
+name: Pendik pompa fiyatları
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  push:
+    branches: [main]
+    paths: [".github/workflows/pendik.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: pump-prices
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Petrol Ofisi Pendik listesini kontrol et
+        run: |
+          python3 - <<'PY'
+          import re,json,datetime,urllib.request,pathlib,sys
+          url='https://www.petrolofisi.com.tr/akaryakit-fiyatlari/istanbul-akaryakit-fiyatlari'
+          html=urllib.request.urlopen(url,timeout=25).read().decode()
+          row=re.search(r'data-disctrict-name="PENDIK"[^>]*>(.*?)</tr>',html,re.S).group(1)
+          values=[float(x) for x in re.findall(r'<span class="with-tax">([\d.]+)</span>',row)]
+          assert len(values)>=2 and all(1<p<10000 for p in values[:2])
+          out={'benzin':values[0],'motorin':values[1],'checked':datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}
+          file=pathlib.Path("pendik.json")
+          old=json.loads(file.read_text()) if file.exists() else {}
+          if all(old.get(k)==out[k] for k in ("benzin","motorin")) and (datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(old["checked"])).total_seconds()<21600: sys.exit(0)
+          pathlib.Path('pendik.json').write_text(json.dumps(out)+'\n')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pendik.json
+          git diff --cached --quiet || (git commit -m "Pendik fiyat kontrolü" && git push)
